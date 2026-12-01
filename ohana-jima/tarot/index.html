@@ -40,10 +40,14 @@
   .topSpacer { flex: 1; }
   .loginBtn { flex: 0 0 auto; height: 28px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; color: #4a4038; background: rgba(255,252,245,.92); border: none; border-radius: 999px; padding: 0 12px; text-decoration: none; box-shadow: 0 3px 10px rgba(40,25,5,.25); white-space: nowrap; }
 
-  /* destination pill band (total 54px incl. padding) — pill wears the
-     OHANA sea (.place-pin-btn) glass: small, translucent, quiet */
-  .pillBand { flex: 0 0 auto; padding: 8px 16px; display: flex; justify-content: center; z-index: 40; }
-  #destPill { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.35rem; padding: .38rem .8rem; font: inherit; font-size: .84rem; font-weight: 700; letter-spacing: .04em; color: #fff; background: rgba(255,255,255,.20); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); text-shadow: 0 1px 6px rgba(0,30,55,.45); box-shadow: 0 4px 14px rgba(0,25,45,.14); white-space: nowrap; }
+  /* destination pill — the OHANA sea (.place-pin) way: small, translucent,
+     quiet, floating at the very top centre of the screen. The sea has no
+     38px top bar, so here the pill floats just under it (top 44px) as an
+     overlay; the play section keeps its measured place via its top margin */
+  .pillBand { position: absolute; top: 44px; left: 0; right: 0; display: flex; justify-content: center; z-index: 40; pointer-events: none; }
+  #destPill { pointer-events: auto; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.35rem; padding: .38rem .8rem; font: inherit; font-size: .84rem; font-weight: 700; letter-spacing: .04em; color: #fff; background: rgba(255,255,255,.20); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); text-shadow: 0 1px 6px rgba(0,30,55,.45); box-shadow: 0 4px 14px rgba(0,25,45,.14); white-space: nowrap; }
+  #destPill .pin-caret { font-size: .68rem; transition: transform .25s ease; }
+  #destPill[aria-expanded="true"] .pin-caret { transform: rotate(180deg); }
   @media (max-width: 560px) { #destPill { font-size: .78rem; padding: .34rem .62rem; } }
 
   /* destination / menu panel (OHANA sea .place-pulldown glass) */
@@ -53,8 +57,11 @@
   .destItem.cur { background: rgba(255,233,168,.22); border-color: rgba(255,217,106,.8); color: #ffe9a8; }
   .destHead { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 6px rgba(0,30,55,.4); margin: 2px 0; }
 
-  /* play section: height formula matches the Space (100dvh - 112px) */
-  .playSection { height: calc(100dvh - 112px - env(safe-area-inset-top)); min-height: 340px; margin: 20px auto 0; padding: 0 16px 110px; width: 100%; max-width: 800px; display: flex; flex-direction: column; }
+  /* play section: height formula matches the Space (100dvh - 112px).
+     The pill is an overlay now, so the 112px top offset (38px bar +
+     74px margin) is carried by the margin alone and the stage keeps
+     its measured position */
+  .playSection { height: calc(100dvh - 112px - env(safe-area-inset-top)); min-height: 340px; margin: 74px auto 0; padding: 0 16px 110px; width: 100%; max-width: 800px; display: flex; flex-direction: column; }
   .stageArea { position: relative; flex: 1 1 auto; min-height: 0; touch-action: none; cursor: grab; }
   .stageArea:active { cursor: grabbing; }
 
@@ -103,15 +110,10 @@
   #againBtn { position: absolute; top: 2px; right: 6px; z-index: 26; }
   #againBtn[hidden] { display: none; }
 
-  /* chat block (Space layout: in-flow under the stage) */
-  .chatBlock { flex: 0 0 auto; position: relative; z-index: 10; padding: 8px 4px 0; }
-  #chatLog { max-height: 96px; overflow-y: auto; background: rgba(30,24,58,.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 8px 12px; margin-bottom: 8px; font-size: 13px; line-height: 1.7; }
-  #chatLog[hidden] { display: none; }
-  #chatLog .mine { margin: 2px 0; word-break: break-word; }
-  .chatRow { display: flex; gap: 8px; align-items: flex-end; }
-  #chatInput { flex: 1 1 auto; width: 100%; padding: 8px 12px; font: inherit; font-size: 16px; line-height: 1.5; border-radius: 16px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); resize: none; outline: none; }
-  #chatInput::placeholder { color: rgba(255,255,255,.75); }
-  #chatSend { flex: 0 0 auto; min-height: 44px; padding: 10px 16px; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 14px; letter-spacing: .2em; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.45); color: #fff; cursor: pointer; }
+  /* (the first-screen chat field was removed 2026-12-02 by the owner's
+     decision — the first screen is the guide text and the card stage
+     only, with the OHANA logo bottom-left and the island chat
+     bottom-right, as in the original layout) */
 
   /* ── zoom / meaning overlay (Space close-up is the model) ──
      opens with the Space deal-in: 0.55s cubic-bezier(.22,1,.36,1),
@@ -176,14 +178,45 @@
   #listGrid figcaption { font-size: 10px; text-align: center; margin-top: 3px; color: #efe7ff; line-height: 1.35; }
 
   /* OHANA logo bottom-left — same spec as the Space (OHANA海と共通の形):
-     Mincho, line1/2 clamp(1rem, 4.4vw, 1.28rem), line2 indented 5.2em,
-     world name 0.82rem gold; left .8rem, bottom safe-area + 3.2rem */
+     Mincho, line1/2 fixed 17.16px (the Space's measured size at 390px;
+     fixed px so the logo never shrinks on narrower screens), line2
+     indented 5.2em, world name 0.82rem gold; left .8rem,
+     bottom safe-area + 3.2rem */
   #isleLogo { position: fixed; left: .8rem; bottom: calc(env(safe-area-inset-bottom) + 3.2rem); z-index: 50; padding: 2px 4px; text-decoration: none; font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; line-height: 1.15; text-shadow: 0 2px 14px rgba(0,30,55,.65); }
-  #isleLogo .l1 { display: block; white-space: nowrap; font-size: clamp(1rem, 4.4vw, 1.28rem); font-weight: 800; letter-spacing: .07em; color: #fff; }
+  #isleLogo .l1 { display: block; white-space: nowrap; font-size: 17.16px; font-weight: 800; letter-spacing: .07em; color: #fff; }
   #isleLogo .l1 .star { color: #ffd76a; }
-  #isleLogo .l2 { display: block; white-space: nowrap; padding-left: 5.2em; font-size: clamp(1rem, 4.4vw, 1.28rem); font-weight: 700; letter-spacing: .08em; color: #fff; opacity: .97; }
+  #isleLogo .l2 { display: block; white-space: nowrap; padding-left: 5.2em; font-size: 17.16px; font-weight: 700; letter-spacing: .08em; color: #fff; opacity: .97; }
   #isleLogo .l3 { display: block; text-align: center; margin-top: .34rem; font-size: .82rem; font-weight: 600; letter-spacing: .18em; color: #ffd76a; opacity: .92; }
-  .disclaimer { position: fixed; right: 10px; bottom: 10px; z-index: 30; font-size: 9.5px; color: rgba(255,255,255,.75); text-shadow: 0 1px 6px rgba(20,12,40,.8); text-align: right; max-width: 44vw; }
+  /* the disclaimer sits left of the island-chat button so the two
+     never overlap */
+  .disclaimer { position: fixed; right: calc(.95rem + 4.3rem + 8px); bottom: 10px; z-index: 30; font-size: 9.5px; color: rgba(255,255,255,.75); text-shadow: 0 1px 6px rgba(20,12,40,.8); text-align: right; max-width: 44vw; }
+
+  /* ── OHANAの声: the island chat, the same one as on OHANA島・OHANA海
+     (kai.html). Bottom-right speech-bubble mark; the panel floats up
+     right where its mark lives. Glass values are the sea's measured
+     ones. This is the shared island chat — not a tarot chat ── */
+  .voiceBtn { position: fixed; right: .95rem; bottom: calc(env(safe-area-inset-bottom) + .8rem); z-index: 50; width: 4.3rem; height: 4.3rem; display: grid; place-items: center; padding: .2rem; background: transparent; border: none; cursor: pointer; }
+  .voiceBtn svg { width: 54px; height: 54px; filter: drop-shadow(0 3px 8px rgba(0,25,45,.55)); }
+  .voiceBtn:active { transform: scale(.95); }
+  .voice-panel { position: fixed; z-index: 65; right: .95rem; bottom: calc(env(safe-area-inset-bottom) + 5.6rem); width: min(330px, calc(100vw - 1.4rem)); max-height: 48dvh; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 20px; padding: .85rem .95rem 1rem; opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .3s ease; box-shadow: 0 16px 40px rgba(0,15,30,.45); color: #fff; font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+  .voice-panel.open { opacity: 1; transform: translateY(0); }
+  .voice-head { display: flex; align-items: center; justify-content: space-between; gap: .3rem; font-weight: 900; font-size: .95rem; margin-bottom: .5rem; }
+  .voice-island { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; color: #fff; font-size: .7rem; font-weight: 700; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38); border-radius: 999px; padding: .2rem .55rem .2rem .26rem; }
+  .voice-wave { font-size: .82rem; line-height: 1; }
+  .voice-x { width: 2.2rem; height: 2.2rem; min-height: 2.2rem; border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38); cursor: pointer; display: grid; place-items: center; font-size: .9rem; color: #fff; }
+  .voice-panel .comment-item { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.34); border-radius: 12px; padding: .5rem .75rem; margin-bottom: .45rem; font-size: .88rem; line-height: 1.6; }
+  .voice-panel .cf { color: #ffe9a8; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .voice-panel button.cf { background: none; border: none; padding: 0; min-height: 0; font-family: inherit; font-size: inherit; text-align: left; }
+  .voice-panel .cf-armed { background: rgba(255,80,80,.45); }
+  .voice-panel .empty-note { text-align: center; padding: 1.2rem .5rem; color: rgba(255,255,255,.88); font-size: .9rem; line-height: 1.8; margin: 0; }
+  .voice-panel .comment-form { display: flex; gap: .5rem; margin-top: .55rem; }
+  .voice-panel .comment-form input { flex: 1; min-width: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.38); background: rgba(255,255,255,.20); color: #fff; font-family: inherit; font-size: .92rem; padding: .65rem .8rem; }
+  .voice-panel .comment-form input::placeholder { color: rgba(255,255,255,.55); }
+  .voice-panel .comment-send { flex: none; display: grid; place-items: center; padding: .55rem .5rem; background: transparent; border: none; font-weight: 900; font-size: .9rem; cursor: pointer; color: #ffe9a8; }
+  .voice-panel .comment-send svg.icn { width: 21px; height: 21px; }
+  .voice-panel .comment-send:active { opacity: .7; }
+  #voiceToast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 6.4rem); transform: translateX(-50%); z-index: 80; background: rgba(24,18,48,.85); color: #fff; font-size: 13px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); opacity: 0; pointer-events: none; transition: opacity .3s ease; white-space: nowrap; }
+  #voiceToast.show { opacity: 1; }
 
   @media (prefers-reduced-motion: reduce) {
     .flipInner { transition: none; }
@@ -204,7 +237,7 @@
   </header>
 
   <div class="pillBand">
-    <button id="destPill" type="button">📍 OHANAビーチ ▼</button>
+    <button id="destPill" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" stroke="rgba(255,255,255,.9)" stroke-width="1.2" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6" fill="rgba(3,34,54,.55)" stroke="none"/></svg><span>OHANAビーチ</span><span class="pin-caret" aria-hidden="true">▾</span></button>
   </div>
 
   <nav id="menu" aria-label="メニュー">
@@ -222,13 +255,6 @@
       <div class="guide"><p id="guideText"></p></div>
       <div id="deck" aria-label="タロットの山札"></div>
       <button class="chip" id="againBtn" type="button" hidden>もういちど</button>
-    </div>
-    <div class="chatBlock">
-      <div id="chatLog" hidden></div>
-      <div class="chatRow">
-        <textarea id="chatInput" rows="2" placeholder="MOMOwaRI AIに話しかける" aria-label="MOMOwaRI AIに話しかける"></textarea>
-        <button id="chatSend" type="button">送る</button>
-      </div>
     </div>
   </section>
 </div>
@@ -265,6 +291,22 @@
 
 <a id="isleLogo" href="https://momowari.github.io/OHANA-share/" aria-label="OHANAシェア＊プロジェクトのサイトへ"><span class="l1">OHANAシェア<span class="star">＊</span></span><span class="l2">プロジェクト</span><span class="l3">OHANAビーチ</span></a>
 <div class="disclaimer">占いはエンターテインメントです。<br>大切な決断はご自身の判断で。</div>
+
+<!-- OHANAの声: the island chat, the same mark as OHANA海 (bottom-right) -->
+<button class="voiceBtn" id="seaCommentBtn" type="button" aria-label="OHANAの声（コメント）を開く">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#aee9ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h32a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H22l-9.5 8.5V35H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="rgba(174,233,255,.14)"/><path d="M16 17.5h16"/><path d="M16 25.5h9.5"/></svg>
+</button>
+
+<div class="voice-panel" id="voicePanel" hidden>
+  <div class="voice-head"><span>OHANAの声</span><a class="voice-island" href="https://momowari.github.io/ohana-jima/" target="_blank" rel="noopener" aria-label="OHANA島へ"><span class="voice-wave" aria-hidden="true">🏝️</span><span>OHANA島</span></a><button class="voice-x" id="voiceClose" type="button" aria-label="閉じる">✕</button></div>
+  <div id="seaCommentList"></div>
+  <p class="empty-note" id="seaCommentEmpty">まだひとことはないよ。</p>
+  <div class="comment-form">
+    <input type="text" id="seaCommentInput" maxlength="80" placeholder="ひとこと残す" aria-label="OHANAの声にひとこと書く" />
+    <button class="comment-send" id="seaCommentSend" type="button" aria-label="残す"><svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 L11 13"/><path d="M21.5 2.5 L14.8 21.5 L11 13 L2.5 9.2 Z"/></svg></button>
+  </div>
+</div>
+<div id="voiceToast" role="status" aria-live="polite"></div>
 
 <script src="cards.js"></script>
 <script async src="faces.js"></script>
@@ -718,33 +760,20 @@
   }
   againBtn.addEventListener("click", startShuffle);
 
-  // chat: the words are kept as the reading context (no server AI on the static page)
-  var chatInput = document.getElementById("chatInput");
-  var chatLog = document.getElementById("chatLog");
-  function sendChat() {
-    var text = chatInput.value.trim();
-    if (!text) return;
-    contextWords.push(text);
-    var line = document.createElement("div");
-    line.className = "mine";
-    line.textContent = text;
-    chatLog.appendChild(line);
-    chatLog.hidden = false;
-    chatLog.scrollTop = chatLog.scrollHeight;
-    chatInput.value = "";
-  }
-  document.getElementById("chatSend").addEventListener("click", sendChat);
-  chatInput.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
-  });
+  // (the first-screen chat field was removed 2026-12-02; contextWords
+  // stays as the reading-context holder the close-up and the results
+  // read, and simply remains empty without that field)
 
   // menu
   var menu = document.getElementById("menu");
-  function toggleMenu(e) { if (e) e.stopPropagation(); menu.classList.toggle("open"); }
+  var destPill = document.getElementById("destPill");
+  function syncPillCaret() { destPill.setAttribute("aria-expanded", menu.classList.contains("open") ? "true" : "false"); }
+  function closeMenu() { menu.classList.remove("open"); syncPillCaret(); }
+  function toggleMenu(e) { if (e) e.stopPropagation(); menu.classList.toggle("open"); syncPillCaret(); }
   document.getElementById("burger").addEventListener("click", toggleMenu);
-  document.getElementById("destPill").addEventListener("click", toggleMenu);
-  document.addEventListener("click", function (e) { if (!e.target.closest("#menu") && !e.target.closest("#burger") && !e.target.closest("#destPill")) menu.classList.remove("open"); });
-  document.getElementById("menuRestart").addEventListener("click", function () { menu.classList.remove("open"); startShuffle(); });
+  destPill.addEventListener("click", toggleMenu);
+  document.addEventListener("click", function (e) { if (!e.target.closest("#menu") && !e.target.closest("#burger") && !e.target.closest("#destPill")) closeMenu(); });
+  document.getElementById("menuRestart").addEventListener("click", function () { closeMenu(); startShuffle(); });
 
   // card list
   var listPanel = document.getElementById("listPanel");
@@ -766,11 +795,257 @@
     });
     listBuilt = true;
   }
-  document.getElementById("menuList").addEventListener("click", function () { menu.classList.remove("open"); if (!listBuilt) buildList(); listPanel.classList.add("open"); });
+  document.getElementById("menuList").addEventListener("click", function () { closeMenu(); if (!listBuilt) buildList(); listPanel.classList.add("open"); });
   document.getElementById("listClose").addEventListener("click", function () { listPanel.classList.remove("open"); });
+
+  /* ── OHANAの声 (island chat): the UI half, ported from OHANA海
+     (kai.html). The live half — the Firebase module at the end of
+     this page — feeds messages in through __voiceRenderChat and
+     takes sends out through __voiceSendChat / __voiceDeleteChat,
+     sharing the islandChat stream with OHANA島・OHANA海. Without
+     the module (offline), sends fall back to a device-local line,
+     exactly as on the sea. ── */
+  var SEA_COMMENTS = [];
+  function voiceToast(msg) {
+    var t = document.getElementById("voiceToast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function personEl(name, pageUrl) {
+    if (!pageUrl) {
+      var s = document.createElement("span");
+      s.className = "cf"; s.textContent = name;
+      return s;
+    }
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cf person-name";
+    b.textContent = name;
+    b.setAttribute("aria-label", name + "のページを開く");
+    b.setAttribute("data-url", pageUrl);
+    return b;
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("button.person-name") : null;
+    if (!btn) return;
+    var url = btn.getAttribute("data-url");
+    if (url) window.open(url, "_blank", "noopener");
+  });
+  function renderSeaComments() {
+    var list = document.getElementById("seaCommentList");
+    if (!list) return;
+    list.innerHTML = "";
+    SEA_COMMENTS.forEach(function (cm) {
+      var d = document.createElement("div");
+      d.className = "comment-item";
+      var f = personEl(cm.from, cm.page);
+      var t = document.createElement("span");
+      t.textContent = cm.text;
+      d.appendChild(f); d.appendChild(t);
+      if (cm.id && cm.canDelete) {
+        var del = document.createElement("span");
+        del.className = "cf-del";
+        del.setAttribute("data-del", cm.id);
+        del.setAttribute("role", "button");
+        del.setAttribute("aria-label", "消す");
+        if (cm.id === chatArmId) { del.dataset.arm = "1"; del.classList.add("cf-armed"); del.setAttribute("aria-label", "本当に消す"); }
+        del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5 H19"/><path d="M10 6 V4.2 H14 V6"/><path d="M6.8 6.5 L7.7 18.6 A1.6 1.6 0 0 0 9.3 20 H14.7 A1.6 1.6 0 0 0 16.3 18.6 L17.2 6.5"/><path d="M10.2 10.5 V16 M13.8 10.5 V16"/></svg>';
+        del.style.cssText = "margin-left:8px;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;opacity:.85;cursor:pointer;flex:none;";
+        d.appendChild(del);
+      }
+      list.appendChild(d);
+    });
+    document.getElementById("seaCommentEmpty").style.display = SEA_COMMENTS.length ? "none" : "";
+  }
+  /* the live module hands the shared stream in here */
+  window.__voiceRenderChat = function (msgs) {
+    SEA_COMMENTS = msgs || [];
+    renderSeaComments();
+  };
+  /* deleting your own voice: the sea's two-tap way (the armed state
+     lives in a variable, not only in the DOM, because the list
+     re-renders on every snapshot) */
+  var chatArmId = "", chatArmTimer = 0;
+  function chatDisarm() {
+    chatArmId = "";
+    if (chatArmTimer) { clearTimeout(chatArmTimer); chatArmTimer = 0; }
+    var cur = document.querySelector("#seaCommentList .cf-armed");
+    if (cur) { cur.dataset.arm = ""; cur.classList.remove("cf-armed"); cur.setAttribute("aria-label", "消す"); }
+  }
+  document.addEventListener("click", function (e) {
+    var del = e.target.closest ? e.target.closest("[data-del]") : null;
+    if (!del) return;
+    var id = del.getAttribute("data-del");
+    if (chatArmId !== id) {
+      chatDisarm();
+      chatArmId = id;
+      del.dataset.arm = "1";
+      del.classList.add("cf-armed");
+      del.setAttribute("aria-label", "本当に消す");
+      chatArmTimer = setTimeout(chatDisarm, 3000);
+      return;
+    }
+    chatDisarm();
+    var idx = -1, gone = null;
+    for (var i = 0; i < SEA_COMMENTS.length; i++) { if (SEA_COMMENTS[i].id === id) { idx = i; gone = SEA_COMMENTS[i]; break; } }
+    if (idx >= 0) { SEA_COMMENTS.splice(idx, 1); renderSeaComments(); }
+    if (window.__voiceDeleteChat) {
+      var res = window.__voiceDeleteChat(id);
+      if (res && typeof res.then === "function") {
+        res.then(function (ok) {
+          if (ok === false && gone) { SEA_COMMENTS.splice(Math.min(idx, SEA_COMMENTS.length), 0, gone); renderSeaComments(); voiceToast("消せなかったよ"); }
+        });
+      }
+    }
+  });
+  /* the panel opens in place, right where its mark lives */
+  var seaCommentBtn = document.getElementById("seaCommentBtn");
+  if (seaCommentBtn) seaCommentBtn.addEventListener("click", function () {
+    var p = document.getElementById("voicePanel");
+    if (p.hidden) {
+      renderSeaComments();
+      p.hidden = false;
+      requestAnimationFrame(function () { p.classList.add("open"); });
+    } else {
+      p.classList.remove("open");
+      p.hidden = true;
+    }
+  });
+  var voiceClose = document.getElementById("voiceClose");
+  if (voiceClose) voiceClose.addEventListener("click", function () {
+    var p = document.getElementById("voicePanel");
+    p.classList.remove("open");
+    p.hidden = true;
+  });
+  function sendSeaComment() {
+    var inp = document.getElementById("seaCommentInput");
+    var text = inp.value.trim();
+    if (!text) return;
+    if (window.__voiceSendChat) {
+      window.__voiceSendChat(text);
+      inp.value = "";
+      return;
+    }
+    SEA_COMMENTS.push({ from: "あなた", text: text });
+    inp.value = "";
+    renderSeaComments();
+  }
+  var seaCommentSend = document.getElementById("seaCommentSend");
+  if (seaCommentSend) seaCommentSend.addEventListener("click", sendSeaComment);
+  var seaCommentInput = document.getElementById("seaCommentInput");
+  if (seaCommentInput) seaCommentInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); sendSeaComment(); }
+  });
 
   startShuffle();
 })();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, addDoc, query, orderBy, limit, onSnapshot, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
+/* OHANAの声 本番接続: OHANA島・OHANA海と同じ Firebase (ohana-share)・
+   デフォルトアプリで接続し、ログイン状態と OHANAの声 (islandChat) を
+   島・海と共有する。海 (kai.html) の接続モジュールのチャット部分と
+   同一の実装。var firebaseConfig = {
+  apiKey: "AIzaSyCao64N8dfQoXBmsMHIDpLpQwQyXp-2iw0",
+  authDomain: "ohana-share.firebaseapp.com",
+  projectId: "ohana-share",
+  storageBucket: "ohana-share.firebasestorage.app",
+  messagingSenderId: "825904150210",
+  appId: "1:825904150210:web:4ae90f047ac8cc761cad5b"
+}; はビルド時に kai.html と同一の
+   設定 (web-build/firebase-config.txt) へ置換される。 */
+var OWNER_UID = "ELCzyeeoDCU4gveavc077L4jBqE3";
+var MYPAGE_BASE = "https://momowari.github.io/OHANA-share/";
+var firebaseConfig = {
+  apiKey: "AIzaSyCao64N8dfQoXBmsMHIDpLpQwQyXp-2iw0",
+  authDomain: "ohana-share.firebaseapp.com",
+  projectId: "ohana-share",
+  storageBucket: "ohana-share.firebasestorage.app",
+  messagingSenderId: "825904150210",
+  appId: "1:825904150210:web:4ae90f047ac8cc761cad5b"
+};
+var auth = null, db = null, meUser = null, myNickname = "";
+try {
+  var app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+} catch (e) { auth = null; db = null; }
+
+if (auth && db) {
+  onAuthStateChanged(auth, async function (user) {
+    meUser = user || null;
+    myNickname = "";
+    if (user) {
+      var nickname = (user.displayName || "メンバー").slice(0, 20);
+      try {
+        var snap = await getDoc(doc(db, "islandUsers", user.uid));
+        if (snap.exists()) { var d = snap.data(); if (d && d.nickname) nickname = d.nickname; }
+      } catch (e) {}
+      myNickname = nickname;
+    }
+    startChat();
+    renderChat();
+  });
+
+  var chatStarted = false;
+  /* the latest chat messages as last seen. canDelete is computed at
+     render time from the CURRENT login state, and the list renders
+     again whenever the login state changes */
+  var lastChatMsgs = [];
+  function renderChat() {
+    var msgs = lastChatMsgs.map(function (m) {
+      return { id: m.id, uid: m.uid, from: m.from, text: m.text, page: m.page || "", canDelete: !!meUser && (m.uid === meUser.uid || meUser.uid === OWNER_UID) };
+    });
+    if (window.__voiceRenderChat) window.__voiceRenderChat(msgs);
+  }
+  /* a voice name flies to that person's own page: the owner's page,
+     or member.html?id=<uid> when their profile exists */
+  var pageCache = {};
+  function pageUrlForUid(uid) {
+    if (!uid || uid === "guest") return Promise.resolve("");
+    if (uid === OWNER_UID) return Promise.resolve(MYPAGE_BASE + "members/momowari.html");
+    if (Object.prototype.hasOwnProperty.call(pageCache, uid)) return Promise.resolve(pageCache[uid]);
+    return getDoc(doc(db, "profiles", uid)).then(function (s) {
+      var url = s.exists() ? (MYPAGE_BASE + "member.html?id=" + encodeURIComponent(uid)) : "";
+      pageCache[uid] = url;
+      return url;
+    }).catch(function () { return ""; });
+  }
+  function startChat() {
+    if (chatStarted) return; chatStarted = true;
+    try {
+      var q = query(collection(db, "islandChat"), orderBy("ts", "desc"), limit(50));
+      onSnapshot(q, function (snap) {
+        var msgs = [];
+        snap.forEach(function (d) { var v = d.data() || {}; msgs.push({ id: d.id, uid: v.uid || "", from: v.nickname || "島の人", text: v.text || "" }); });
+        msgs.reverse();
+        lastChatMsgs = msgs.slice(-30);
+        renderChat();
+        Promise.all(lastChatMsgs.map(function (m) { return pageUrlForUid(m.uid).then(function (u) { if (u) m.page = u; }); })).then(function () { renderChat(); }).catch(function () {});
+      }, function () {});
+    } catch (e) {}
+  }
+
+  window.__voiceSendChat = async function (text) {
+    text = String(text == null ? "" : text).trim().slice(0, 200);
+    if (!text) return;
+    try {
+      if (meUser) { await addDoc(collection(db, "islandChat"), { uid: meUser.uid, nickname: (myNickname || "島の人").slice(0, 30), text: text, ts: serverTimestamp() }); }
+      else { await addDoc(collection(db, "islandChat"), { uid: "guest", nickname: "ゲスト", text: text, ts: serverTimestamp() }); }
+    } catch (e) {}
+  };
+  window.__voiceDeleteChat = async function (id) {
+    if (!id) return false;
+    try { await deleteDoc(doc(db, "islandChat", id)); return true; }
+    catch (e) { if (window.console) console.warn("tarot: chat delete failed", e); return false; }
+  };
+}
 </script>
 </body>
 </html>
