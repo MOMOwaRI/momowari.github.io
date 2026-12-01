@@ -137,6 +137,31 @@
   .zmean { font-size: 16px; line-height: 1.9; margin: 0; }
   .zsoon { font-size: 12px; color: #cfc4e8; margin-top: 7px; text-align: center; }
 
+  /* ── results: drawn cards line up after every card is flipped and the
+     close-up is closed (Space results phase). Strip cards are 44px wide
+     like the Space's lined-up row; tapping one reopens its close-up ── */
+  #results { position: fixed; inset: 0; z-index: 60; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
+  #results.open { display: flex; animation: res-fade .35s ease both; }
+  @keyframes res-fade { from { opacity: 0; } to { opacity: 1; } }
+  .resScroll { flex: 1; overflow-y: auto; padding: 14px 16px 24px; width: 100%; max-width: 800px; margin: 0 auto; }
+  .resCtx { font-size: 13px; color: #ffeec4; line-height: 1.7; margin: 0 0 10px; }
+  .resCtx[hidden] { display: none; }
+  .resStrip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; margin-bottom: 14px; }
+  .resStrip figure { margin: 0; flex: 0 0 auto; width: 44px; cursor: pointer; }
+  .resStrip img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; border: 1px solid rgba(233,201,132,.6); display: block; background: rgba(255,255,255,.08); }
+  .resStrip img.rev { transform: rotate(180deg); }
+  .resStrip figcaption { font-size: 10px; font-weight: 700; text-align: center; margin-top: 3px; color: rgba(255,255,255,.85); line-height: 1.3; }
+  .resCard { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; }
+  .resCard .rpos { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #ffd76a; }
+  .resCard h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 18px; margin: 2px 0 0; letter-spacing: .04em; }
+  .resCard h3 .ren { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.7); margin-left: 8px; letter-spacing: .08em; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; }
+  .resCard .rorient { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(246,207,125,.9); color: #43331a; margin-left: 8px; vertical-align: 2px; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; letter-spacing: 0; }
+  .resCard .rorient.rev { background: rgba(183,166,217,.85); color: #fff; }
+  .resCard .rkw { font-size: 12px; color: #ffeec4; margin-top: 4px; }
+  .resCard .rmean { font-size: 16px; line-height: 1.9; margin: 6px 0 0; }
+  .resCard .rsoon { font-size: 12px; color: #cfc4e8; margin-top: 6px; }
+  #resAgain { display: block; margin: 4px auto 0; }
+
   /* card list overlay */
   #listPanel { position: fixed; inset: 0; z-index: 55; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
   #listPanel.open { display: flex; }
@@ -162,7 +187,7 @@
     .flipInner { transition: none; }
     .fanCard { transition: none; }
     .guide p { transition: none; }
-    .sway, .fanFade, #zoom.open .zoomCard { animation: none; }
+    .sway, .fanFade, #zoom.open .zoomCard, #results.open { animation: none; }
   }
 </style>
 </head>
@@ -219,6 +244,15 @@
     <div class="zkw" id="zKw"></div>
     <p class="zmean" id="zMean"></p>
     <div class="zsoon" id="zSoon"></div>
+  </div>
+</section>
+
+<section id="results" aria-hidden="true" aria-label="占いの結果">
+  <div class="resScroll">
+    <p class="resCtx" id="resCtx" hidden></p>
+    <div class="resStrip" id="resStrip"></div>
+    <div id="resCards"></div>
+    <button class="chip" id="resAgain" type="button">もういちど占う</button>
   </div>
 </section>
 
@@ -540,7 +574,10 @@
     buildList();
   };
 
-  // ── flip in place; the close-up opens as the flip lands (Space: 950ms) ──
+  // ── flip in place; the close-up opens as the flip lands (Space: 950ms).
+  //    Like the Space (closeTimerRef), a new flip cancels the pending
+  //    close-up timer so rapid flips open only the last card's close-up ──
+  var flipTimer = null;
   function flipFan(fc) {
     var item = fc.item;
     if (!item) return;
@@ -548,7 +585,8 @@
     item.flipped = true;
     fc.el.classList.add("flipped");
     if (fc.flipInner) fc.flipInner.classList.add("flipped");
-    setTimeout(function () { openZoom(item); }, 950);
+    clearTimeout(flipTimer);
+    flipTimer = setTimeout(function () { openZoom(item); }, 950);
   }
 
   // ── zoom / meaning overlay ──
@@ -586,13 +624,85 @@
     zoom.classList.remove("open");
     zoom.setAttribute("aria-hidden", "true");
     zoomItem = null;
+    maybeResults();
   }
+
+  // ── results: the drawn cards line up once every card is flipped and
+  //    the close-up is closed (Space: phase moves to the results view
+  //    1000ms after all cards are flipped, waiting while the close-up
+  //    is open). The strip mirrors the Space's lined-up cards; tapping
+  //    one reopens its close-up ──
+  var resultsEl = document.getElementById("results");
+  var resultsShown = false, resultsTimer = null;
+  function maybeResults() {
+    if (resultsShown) return;
+    if (!drawn.length || !drawn.every(function (d) { return d.flipped; })) return;
+    if (zoom.classList.contains("open")) return;
+    clearTimeout(resultsTimer);
+    resultsTimer = setTimeout(function () {
+      if (!resultsShown && !zoom.classList.contains("open")) showResults();
+    }, 1000);
+  }
+  function showResults() {
+    resultsShown = true;
+    var ctx = document.getElementById("resCtx");
+    if (contextWords.length) {
+      ctx.textContent = "あなたの言葉：" + contextWords.map(function (w) { return "「" + w + "」"; }).join(" ");
+      ctx.hidden = false;
+    } else { ctx.hidden = true; ctx.textContent = ""; }
+    var strip = document.getElementById("resStrip");
+    strip.innerHTML = "";
+    var wrap = document.getElementById("resCards");
+    wrap.innerHTML = "";
+    drawn.forEach(function (item) {
+      var fig = document.createElement("figure");
+      var img = document.createElement("img");
+      img.src = faceOf(item.card) || BACK;
+      img.alt = item.card.j;
+      if (item.rev) img.className = "rev";
+      var cap = document.createElement("figcaption");
+      cap.textContent = labelFor(item);
+      fig.appendChild(img); fig.appendChild(cap);
+      fig.addEventListener("click", function () { openZoom(item); });
+      strip.appendChild(fig);
+      var art = document.createElement("article");
+      art.className = "resCard";
+      art.innerHTML =
+        "<span class=\"rpos\"></span>" +
+        "<h3><span class=\"rname\"></span><span class=\"ren\"></span><span class=\"rorient\"></span></h3>" +
+        "<div class=\"rkw\"></div>" +
+        "<p class=\"rmean\"></p>" +
+        "<div class=\"rsoon\"></div>";
+      art.querySelector(".rpos").textContent = labelFor(item);
+      art.querySelector(".rname").textContent = item.card.j;
+      art.querySelector(".ren").textContent = item.card.e;
+      var ori = art.querySelector(".rorient");
+      ori.textContent = item.rev ? "逆位置" : "正位置";
+      if (item.rev) ori.classList.add("rev");
+      art.querySelector(".rkw").textContent = item.card.k;
+      art.querySelector(".rmean").textContent = item.rev ? item.card.r : item.card.u;
+      art.querySelector(".rsoon").textContent = item.card.img === 0 ? "このカードの絵は制作中です。完成したらここに現れます。" : "";
+      wrap.appendChild(art);
+    });
+    resultsEl.classList.add("open");
+    resultsEl.setAttribute("aria-hidden", "false");
+    resultsEl.querySelector(".resScroll").scrollTop = 0;
+  }
+  function hideResults() {
+    resultsShown = false;
+    clearTimeout(resultsTimer);
+    resultsEl.classList.remove("open");
+    resultsEl.setAttribute("aria-hidden", "true");
+  }
+  document.getElementById("resAgain").addEventListener("click", startShuffle);
   document.getElementById("zoomClose").addEventListener("click", closeZoom);
   document.getElementById("zoomBack").addEventListener("click", closeZoom);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeZoom(); });
 
   function startShuffle() {
     drawn = [];
+    hideResults();
+    clearTimeout(flipTimer);
     closeZoom();
     againBtn.hidden = true;
     clearTimeout(stirTimers.a); clearTimeout(stirTimers.b);
