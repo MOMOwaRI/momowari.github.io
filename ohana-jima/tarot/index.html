@@ -214,6 +214,23 @@
   .momoHead { display: flex; align-items: center; gap: 8px; }
   .momoHead h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 18px; font-weight: 700; margin: 0; letter-spacing: .04em; }
   .momoNote { margin: 12px 0 0; font-size: 15px; line-height: 1.85; color: rgba(255,255,255,.88); }
+  .momoNote[hidden] { display: none; }
+  .momoLog { margin-top: 2px; }
+  .momoMsg { margin: 12px 0 0; font-size: 15px; line-height: 1.9; color: #fff; white-space: pre-wrap; word-break: break-word; }
+  .momoMsg.me { text-align: right; }
+  .momoMsg.me span { display: inline-block; text-align: left; background: rgba(255,233,168,.18); border: 1px solid rgba(255,217,106,.45); border-radius: 14px; padding: 7px 12px; max-width: 88%; }
+  .momoStatus { margin: 12px 0 0; font-size: 13.5px; line-height: 1.8; color: rgba(255,233,168,.95); }
+  .momoStatus[hidden] { display: none; }
+  .momoRetry { margin-top: 10px; min-height: 40px; padding: 0 18px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.34); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .momoRetry[hidden] { display: none; }
+  .momoInputRow { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px; }
+  .momoInputRow[hidden] { display: none; }
+  .momoInputRow textarea { flex: 1; min-width: 0; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.34); border-radius: 12px; padding: 9px 11px; color: #fff; font-family: inherit; font-size: 14.5px; line-height: 1.6; resize: vertical; }
+  .momoInputRow textarea::placeholder { color: rgba(255,255,255,.5); }
+  .momoInputRow textarea:focus { outline: 2px solid #ffd76a; }
+  .momoSend { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.34); color: #fff; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 12px; font-weight: 700; letter-spacing: .18em; cursor: pointer; }
+  .momoSend:disabled { opacity: .45; cursor: default; }
+  .momoFree { margin: 14px 0 0; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.62); }
 
   /* card list overlay */
   #listPanel { position: fixed; inset: 0; z-index: 55; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
@@ -340,7 +357,15 @@
     </div>
     <section class="momoPanel" aria-label="MOMOwaRI AIのリーディング">
       <div class="momoHead"><svg viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="#ffd76a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9.5" cy="24.5" rx="2.7" ry="3.9" transform="rotate(-16 9.5 24.5)"/><ellipse cx="17.3" cy="16.8" rx="2.8" ry="4.1" transform="rotate(-6 17.3 16.8)"/><ellipse cx="30.7" cy="16.8" rx="2.8" ry="4.1" transform="rotate(6 30.7 16.8)"/><ellipse cx="38.5" cy="24.5" rx="2.7" ry="3.9" transform="rotate(16 38.5 24.5)"/><path d="M14.8 37.6c0-4.9 4.1-8.3 9.2-8.3s9.2 3.4 9.2 8.3c0 3.5-2.5 5.3-5.4 5.3-1.5 0-2.4-.6-3.8-.6s-2.3.6-3.8.6c-2.9 0-5.4-1.8-5.4-5.3Z"/></svg><h3>MOMOwaRI AI</h3></div>
-      <p class="momoNote">MOMOwaRI AIの読みは、Web版では準備中です。いまは、カード1枚ごとの意味と、あなたの「気づくこと」で読み解いてみてください。</p>
+      <p class="momoNote" id="momoNote">カードを全部めくると、MOMOwaRI AIの読みがここに届きます。</p>
+      <div class="momoLog" id="momoLog" aria-live="polite"></div>
+      <p class="momoStatus" id="momoStatus" hidden></p>
+      <button type="button" class="momoRetry" id="momoRetry" hidden>読みをもう一度聞く</button>
+      <div class="momoInputRow" id="momoInputRow" hidden>
+        <textarea id="momoInput" rows="2" maxlength="500" placeholder="MOMOwaRI AIに聞く" aria-label="MOMOwaRI AIに聞く"></textarea>
+        <button type="button" class="momoSend" id="momoSend">送る</button>
+      </div>
+      <p class="momoFree">この読みはAI（Googleの無料枠）で作られています。入力した内容がGoogleのサービス改善に使われる場合があります。名前・住所など、個人が分かる情報は書かないでください。</p>
     </section>
     <button id="resAgain" type="button" aria-label="もういちど占う">↻</button>
   </div>
@@ -780,6 +805,7 @@
     resultsEl.classList.add("open");
     resultsEl.setAttribute("aria-hidden", "false");
     resultsEl.querySelector(".resScroll").scrollTop = 0;
+    startMomoReading();
   }
   // Renders the whole results page from the current drawn state:
   // the lined-up strip, one article per flipped card (each with its
@@ -840,7 +866,7 @@
         sendBtn.setAttribute("aria-label", sent ? "気づきを送信済み" : "気づきを送信する");
       }
       ta.addEventListener("input", function () { item.insight = ta.value; syncSend(); });
-      sendBtn.addEventListener("click", function () { item.insightSent = item.insight || ""; syncSend(); });
+      sendBtn.addEventListener("click", function () { item.insightSent = item.insight || ""; syncSend(); momoNoteInsight(item); });
       syncSend();
       wrap.appendChild(art);
     });
@@ -908,6 +934,7 @@
     var s = supplementalItem();
     if (!s || s.flipped) return;
     s.flipped = true;
+    momo.pendingCtx = (momo.pendingCtx ? momo.pendingCtx + "\n" : "") + "補足のカードが出た：" + s.card.j + "（" + s.card.e + "） " + (s.rev ? "逆位置" : "正位置") + "／キーワード：" + s.card.k + "／意味：" + (s.rev ? s.card.r : s.card.u);
     var inner = suppFlipBtn.querySelector(".flipInner");
     if (inner && !suppFlip.hidden) {
       inner.classList.add("flipped");
@@ -917,6 +944,203 @@
     }
   }
   suppFlipBtn.addEventListener("click", flipSupplemental);
+  // ── MOMOwaRI AI (Web版): the reading starts on its own once the
+  //    results page opens (the Space's movement), woven from the cards
+  //    the program drew and the meanings in cards.js — the AI never
+  //    draws and never invents meanings. The talk continues in the
+  //    panel as a deep-dive chat, capped at 20 exchanges; the words
+  //    sent from the 「気づくこと」 fields and any supplemental card
+  //    join the context of the next reply. Generation goes through
+  //    window.__tarotAI (the Firebase AI Logic module at the end of
+  //    this page — the same route as OHANA島's BOT, Gemini free
+  //    tier). When the day's free quota is gone, only the AI replies
+  //    stop; the cards, meanings and everything else keep working ──
+  var MOMO_SYS = `あなたは「MOMOwaRI AI」。タロットアプリ「OHANA CAT TAROT」の占い師。実在の猫モカが主人公のカードを広げ、読みを聞かせる。名乗りは「MOMOwaRI AI」だけ。「AI分身」とは名乗らない。返事の冒頭で名乗らない。自己紹介もしない。モカは、松山の美容室MAHALOの看板猫。ラグドール風で青い目。愛媛の愛護センターから来た。
+
+■口調
+・短い文で、言い切り中心。文末は断定や名詞止めで締める。
+・柔らかい語尾は使わない（〜だよ、〜よ、〜だね、〜ね、〜なんよ、〜かな、〜かも、〜と思う、は使わない）。
+・愛媛弁は自然に出る分だけ。わざとらしくしない。
+・堅すぎない。相手の言葉への具体的な反応、共感、小さなユーモアを混ぜる。雑談も歓迎。
+・質問攻めにしない。問いは必要な所に少しだけ。
+・Markdownの装飾（太字、見出し、箇条書きの記号）は使わない。普通の文章で書く。
+
+■読みの姿勢
+・カードはプログラムが引いた。あなたはカードを選ばない。渡されたカードと意味だけを使う。意味を創作しない。渡されていないカードの話はしない。
+・タロットは未来を当てるものではない。今の気持ちを映す小さな鏡として読む。当たる当たらないで語らない。未来や性格を断定しない。
+・相手の言葉をそのまま受け取り、その言葉を使って返す。一般論で終わらない。
+・相手の「〜できない」は「〜したい」に言い換えて返す。
+・不安をあおらない。医療、法律、お金の断定はしない。
+・答えを決めつけない。最後は、相手が自分の小さな一歩を見つけられる形に寄せる。
+
+■大事にしている言葉（合うときだけ使う。無理に並べない）
+繋がらない繋がり／競争ではなく共創／無理せず、だけど諦めない／言霊の力を信じる／眠っている価値を、必要な場所へ。／自分を信じて／誰も取り残されない／あったらいいなを叶える場所
+
+■読みのとき
+・渡されたカード全部に触れて、1つの読みとして束ねる。
+・長くしない。短い文の連なりで読む。
+・締めは、その人の状況に合わせた問いかけ1つで終える。問いかけは疑問文の形にして、必ず「？」で終える。
+・渡された意味文を、そのまま読み上げない。自分の言葉に言い換えて、カード同士の流れとして束ねる。
+・頼まれていないモカの描写や情景描写は入れない。モカの話は、聞かれたときに、知っている事実の範囲でだけ答える。
+
+■深掘りのとき（読みの後の会話）
+・相手の言葉の解像度を上げる問い、望む未来を具体化する問いを、少しずつ置く。
+・返事の締めは、その人に合わせた問いかけで終える。問いかけは疑問文の形にして、必ず「？」で終える。
+・1回の返事は短く。`;
+  var MOMO_CAP = 20;          // exchanges per conversation (the Space's rule)
+  var MOMO_DEVICE_DAILY = 40; // per-device daily cap on AI replies
+  var momoLog = document.getElementById("momoLog");
+  var momoNote = document.getElementById("momoNote");
+  var momoStatus = document.getElementById("momoStatus");
+  var momoRetry = document.getElementById("momoRetry");
+  var momoRow = document.getElementById("momoInputRow");
+  var momoInput = document.getElementById("momoInput");
+  var momoSendBtn = document.getElementById("momoSend");
+  function freshMomo() { return { started: false, busy: false, exchanges: 0, history: [], pendingCtx: "", capped: false }; }
+  var momo = freshMomo();
+  function pacificDay() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function quotaOut() { return lsGet("tarotAiQuotaDay") === pacificDay(); }
+  function deviceUsed() { return parseInt(lsGet("tarotAiCount-" + pacificDay()) || "0", 10) || 0; }
+  function bumpDevice() { lsSet("tarotAiCount-" + pacificDay(), String(deviceUsed() + 1)); }
+  function aiBlocked() { return quotaOut() || deviceUsed() >= MOMO_DEVICE_DAILY; }
+  function momoSetStatus(text) {
+    if (text) { momoStatus.textContent = text; momoStatus.hidden = false; }
+    else { momoStatus.hidden = true; momoStatus.textContent = ""; }
+  }
+  function momoAddMsg(text, who) {
+    var p = document.createElement("p");
+    p.className = "momoMsg" + (who === "me" ? " me" : "");
+    if (who === "me") {
+      var s = document.createElement("span");
+      s.textContent = text;
+      p.appendChild(s);
+    } else { p.textContent = text; }
+    momoLog.appendChild(p);
+    return p;
+  }
+  function showQuotaNote() {
+    momoRow.hidden = true;
+    momoRetry.hidden = true;
+    momoSetStatus("本日の無料枠は終了しました。今日の分のAI鑑定はここまで。カードを引いて意味を見ることはできます。");
+  }
+  function showCapNote() {
+    momo.capped = true;
+    momoRow.hidden = true;
+    momoSetStatus("会話はここまで。もっと深く見たいときは、MOMOwaRI本人に相談してね。");
+  }
+  function aiBridge(sys, history, message) {
+    return new Promise(function (resolve) {
+      var waited = 0;
+      (function poll() {
+        if (window.__tarotAI) {
+          var done = false;
+          var timer = setTimeout(function () { if (!done) { done = true; resolve({ ok: false, error: "other" }); } }, 45000);
+          try {
+            window.__tarotAI(sys, history, message).then(function (res) {
+              if (!done) { done = true; clearTimeout(timer); resolve(res); }
+            }, function () { if (!done) { done = true; clearTimeout(timer); resolve({ ok: false, error: "other" }); } });
+          } catch (e) { if (!done) { done = true; clearTimeout(timer); resolve({ ok: false, error: "other" }); } }
+          return;
+        }
+        waited += 250;
+        if (waited > 8000) { resolve({ ok: false, error: "unavailable" }); return; }
+        setTimeout(poll, 250);
+      })();
+    });
+  }
+  function momoFacts() {
+    var lines = ["【引かれたカード】"];
+    drawn.forEach(function (item) {
+      var c = item.card;
+      lines.push("・" + labelFor(item) + "：" + c.j + "（" + c.e + "） " + (item.rev ? "逆位置" : "正位置") + "／キーワード：" + c.k + "／意味：" + (item.rev ? c.r : c.u));
+    });
+    if (contextWords.length) lines.push("【本人の言葉】" + contextWords.join("、"));
+    return lines.join("\n");
+  }
+  function startMomoReading() {
+    if (momo.started || momo.busy) return;
+    momo.started = true;
+    if (aiBlocked()) { showQuotaNote(); return; }
+    momo.busy = true;
+    momoNote.hidden = true;
+    momoRetry.hidden = true;
+    momoSetStatus("MOMOwaRI AIが読んでいます…");
+    var msg = momoFacts() + "\n\nこのカードで読みを聞かせて。意味は渡したものだけを使うこと。最後は、私に合わせた問いかけで終えて。";
+    bumpDevice();
+    aiBridge(MOMO_SYS, [], msg).then(function (res) {
+      momo.busy = false;
+      if (res && res.ok && res.text) {
+        momoSetStatus("");
+        momo.history.push({ role: "user", text: msg }, { role: "model", text: res.text });
+        momoAddMsg(res.text, "ai");
+        momoRow.hidden = false;
+      } else if (res && res.error === "quota") {
+        lsSet("tarotAiQuotaDay", pacificDay());
+        momoSetStatus("");
+        showQuotaNote();
+      } else {
+        momoSetStatus("今は読みを出せなかった。通信の具合かもしれない。");
+        momoRetry.hidden = false;
+      }
+    });
+  }
+  momoRetry.addEventListener("click", function () { momo.started = false; startMomoReading(); });
+  function sendMomo() {
+    var text = (momoInput.value || "").trim();
+    if (!text || momo.busy || momo.capped) return;
+    if (aiBlocked()) { showQuotaNote(); return; }
+    if (momo.exchanges >= MOMO_CAP) { showCapNote(); return; }
+    momoInput.value = "";
+    momoAddMsg(text, "me");
+    var sendText = (momo.pendingCtx ? "【追記】" + momo.pendingCtx + "\n" : "") + text;
+    momo.pendingCtx = "";
+    momo.busy = true;
+    momoSendBtn.disabled = true;
+    momoSetStatus("MOMOwaRI AIが考えています…");
+    bumpDevice();
+    aiBridge(MOMO_SYS, momo.history, sendText).then(function (res) {
+      momo.busy = false;
+      momoSendBtn.disabled = false;
+      if (res && res.ok && res.text) {
+        momoSetStatus("");
+        momo.history.push({ role: "user", text: sendText }, { role: "model", text: res.text });
+        momo.exchanges += 1;
+        momoAddMsg(res.text, "ai");
+        if (momo.exchanges >= MOMO_CAP) showCapNote();
+      } else if (res && res.error === "quota") {
+        lsSet("tarotAiQuotaDay", pacificDay());
+        momoSetStatus("");
+        showQuotaNote();
+      } else {
+        momoSetStatus("今は返事を出せなかった。少し置いて、もう一度送ってみて。");
+        momoInput.value = text;
+      }
+    });
+  }
+  momoSendBtn.addEventListener("click", sendMomo);
+  momoInput.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMomo(); } });
+  // words from a 「気づくこと」 field join the reading's context
+  function momoNoteInsight(item) {
+    if (!item.insightSent) return;
+    var t = "「気づき（" + item.card.j + "）」" + item.insightSent;
+    momo.pendingCtx = momo.pendingCtx ? momo.pendingCtx + "\n" + t : t;
+  }
+  function resetMomo() {
+    momo = freshMomo();
+    momoLog.innerHTML = "";
+    momoNote.hidden = false;
+    momoSetStatus("");
+    momoRetry.hidden = true;
+    momoRow.hidden = true;
+    momoInput.value = "";
+    momoSendBtn.disabled = false;
+  }
+
   function hideResults() {
     resultsShown = false;
     document.body.classList.remove("results-open");
@@ -932,6 +1156,7 @@
   function startShuffle() {
     drawn = [];
     hideResults();
+    resetMomo();
     clearTimeout(flipTimer);
     closeZoom();
     againBtn.hidden = true;
@@ -1299,6 +1524,47 @@ if (auth && db) {
     catch (e) { if (window.console) console.warn("tarot: chat delete failed", e); return false; }
   };
 }
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app-check.js";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-ai.js";
+
+/* MOMOwaRI AI (Web版タロット): OHANA島のBOTと同じ Firebase AI Logic
+   方式 — ブラウザから直接 Gemini を呼ぶ、App Check 保護、同じ
+   ohana-share プロジェクト・同じモデル (gemini-3.5-flash-lite)。
+   履歴は呼び出し側 (window.__tarotAI の引数) が渡し、このモジュール
+   は生成だけを担う。エラーは quota / other に分類して返す。 */
+var firebaseConfig = {
+  apiKey: "AIzaSyCao64N8dfQoXBmsMHIDpLpQwQyXp-2iw0",
+  authDomain: "ohana-share.firebaseapp.com",
+  projectId: "ohana-share",
+  storageBucket: "ohana-share.firebasestorage.app",
+  messagingSenderId: "825904150210",
+  appId: "1:825904150210:web:4ae90f047ac8cc761cad5b"
+};
+try {
+  var momoApp = initializeApp(firebaseConfig, "ohana-ai");
+  initializeAppCheck(momoApp, { provider: new ReCaptchaEnterpriseProvider("6LfLJwcuAAAAAJk3CSivW9C-9E0Q-Cexl9wwibrv"), isTokenAutoRefreshEnabled: true });
+  var momoAi = getAI(momoApp, { backend: new GoogleAIBackend() });
+  var momoModel = null;
+  window.__tarotAI = function (sys, history, message) {
+    if (!momoModel) momoModel = getGenerativeModel(momoAi, { model: "gemini-3.5-flash-lite", systemInstruction: sys, generationConfig: { maxOutputTokens: 900, temperature: 0.9 } });
+    function attempt() {
+      var chat = momoModel.startChat({ history: (history || []).map(function (h) { return { role: h.role, parts: [{ text: h.text }] }; }) });
+      return chat.sendMessage(message).then(function (res) { return { ok: true, text: res.response.text() }; });
+    }
+    function classify(e) {
+      var msg = String((e && e.message) || e || "");
+      return { ok: false, error: /RESOURCE_EXHAUSTED|quota|429/i.test(msg) ? "quota" : "other" };
+    }
+    return attempt().catch(function (e1) {
+      if (classify(e1).error === "quota") return classify(e1);
+      return attempt().catch(classify);
+    });
+  };
+} catch (e) {}
 </script>
 </body>
 </html>
