@@ -66,7 +66,7 @@
      fan-card glide: left/top/transform 0.85s cubic-bezier(.22,1,.36,1);
      while shuffling the same glide shortens to 0.45s so cards swap crisply */
   #deck { position: absolute; inset: 0; }
-  .fanCard { position: absolute; width: clamp(84px, 25vw, 150px); aspect-ratio: 2/3; transform-origin: 50% 50%; transition: left .85s cubic-bezier(.22,1,.36,1), top .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1), opacity .3s ease; cursor: pointer; }
+  .fanCard { position: absolute; width: clamp(62px, 19vw, 116px); aspect-ratio: 2/3; transform-origin: 50% 50%; transition: left .85s cubic-bezier(.22,1,.36,1), top .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1), opacity .3s ease; cursor: pointer; }
   #deck.shuffling .fanCard { transition-duration: .45s; }
   /* gentle drifting sway on undrawn cards (Space @keyframes sway, per-card duration/delay) */
   .fanCard .sway { position: absolute; inset: 0; display: block; animation: sway 9s ease-in-out infinite; transform-origin: 50% 85%; }
@@ -123,19 +123,19 @@
   .zoomCard { position: relative; width: min(430px, 94vw); max-height: 86dvh; overflow-y: auto; background: rgba(30,24,58,.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.28); border-radius: 20px; padding: 14px 16px; box-shadow: 0 16px 40px rgba(0,15,30,.5); color: #fff; }
   #zoom.open .zoomCard { animation: deal-in .55s cubic-bezier(.22,1,.36,1) both; }
   .zclose { position: absolute; top: 8px; right: 8px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.16); color: #fff; font-size: 17px; cursor: pointer; line-height: 1; }
-  .zimgWrap { width: min(64vw, 288px); margin: 2px auto 0; aspect-ratio: 2/3; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 30px rgba(10,5,30,.55); border: 1px solid rgba(233,201,132,.6); background: rgba(255,255,255,.08); }
+  .zimgWrap { width: min(66vw, 300px); margin: 2px auto 0; aspect-ratio: 2/3; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 30px rgba(10,5,30,.55); border: 1px solid rgba(233,201,132,.6); background: rgba(255,255,255,.08); }
   .zimgWrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .zimgWrap img.rev { transform: rotate(180deg); }
-  .zpos { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #ffd76a; margin: 10px 0 0; min-height: 15px; }
-  .zoomCard h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 19px; margin: 2px 34px; text-align: center; letter-spacing: .06em; }
-  .zen { text-align: center; font-size: 11px; color: #d9c9a8; letter-spacing: .12em; margin-bottom: 6px; }
+  .zpos { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #ffd76a; margin: 10px 0 0; min-height: 15px; }
+  .zoomCard h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 20px; margin: 2px 34px; text-align: center; letter-spacing: .06em; }
+  .zen { text-align: center; font-size: 13px; color: #d9c9a8; letter-spacing: .12em; margin-bottom: 6px; }
   .zorientRow { text-align: center; }
-  .zorient { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(246,207,125,.9); color: #43331a; margin-bottom: 7px; }
-  .zctx { font-size: 12px; color: #ffeec4; margin-bottom: 6px; line-height: 1.7; }
+  .zorient { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(246,207,125,.9); color: #43331a; margin-bottom: 7px; }
+  .zctx { font-size: 13px; color: #ffeec4; margin-bottom: 6px; line-height: 1.7; }
   .zctx[hidden] { display: none; }
   .zkw { font-size: 12px; color: #ffeec4; margin-bottom: 6px; text-align: center; }
-  .zmean { font-size: 13.5px; line-height: 1.85; margin: 0; }
-  .zsoon { font-size: 11px; color: #cfc4e8; margin-top: 7px; text-align: center; }
+  .zmean { font-size: 16px; line-height: 1.9; margin: 0; }
+  .zsoon { font-size: 12px; color: #cfc4e8; margin-top: 7px; text-align: center; }
 
   /* card list overlay */
   #listPanel { position: fixed; inset: 0; z-index: 55; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
@@ -148,12 +148,14 @@
   #listGrid img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; border: 1px solid rgba(233,201,132,.5); display: block; background: rgba(255,255,255,.08); }
   #listGrid figcaption { font-size: 10px; text-align: center; margin-top: 3px; color: #efe7ff; line-height: 1.35; }
 
-  /* OHANA logo bottom-left (same as beach) */
-  #isleLogo { position: fixed; left: 12px; bottom: 10px; z-index: 30; text-decoration: none; color: #fff; text-shadow: 0 1px 10px rgba(20,12,40,.75); line-height: 1.25; }
-  #isleLogo .l1 { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; }
-  #isleLogo .l1 .star { color: #ffb84d; }
-  #isleLogo .l2 { display: block; font-size: 12.5px; font-weight: 800; }
-  #isleLogo .l3 { display: block; font-size: 10.5px; color: #ffe9b8; letter-spacing: .1em; margin-top: 1px; }
+  /* OHANA logo bottom-left — same spec as the Space (OHANA海と共通の形):
+     Mincho, line1/2 clamp(1rem, 4.4vw, 1.28rem), line2 indented 5.2em,
+     world name 0.82rem gold; left .8rem, bottom safe-area + 3.2rem */
+  #isleLogo { position: fixed; left: .8rem; bottom: calc(env(safe-area-inset-bottom) + 3.2rem); z-index: 50; padding: 2px 4px; text-decoration: none; font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; line-height: 1.15; text-shadow: 0 2px 14px rgba(0,30,55,.65); }
+  #isleLogo .l1 { display: block; white-space: nowrap; font-size: clamp(1rem, 4.4vw, 1.28rem); font-weight: 800; letter-spacing: .07em; color: #fff; }
+  #isleLogo .l1 .star { color: #ffd76a; }
+  #isleLogo .l2 { display: block; white-space: nowrap; padding-left: 5.2em; font-size: clamp(1rem, 4.4vw, 1.28rem); font-weight: 700; letter-spacing: .08em; color: #fff; opacity: .97; }
+  #isleLogo .l3 { display: block; text-align: center; margin-top: .34rem; font-size: .82rem; font-weight: 600; letter-spacing: .18em; color: #ffd76a; opacity: .92; }
   .disclaimer { position: fixed; right: 10px; bottom: 10px; z-index: 30; font-size: 9.5px; color: rgba(255,255,255,.75); text-shadow: 0 1px 6px rgba(20,12,40,.8); text-align: right; max-width: 44vw; }
 
   @media (prefers-reduced-motion: reduce) {
