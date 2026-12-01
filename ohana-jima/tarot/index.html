@@ -62,8 +62,14 @@
   #destPill[aria-expanded="true"] .pin-caret { transform: rotate(180deg); }
   @media (max-width: 560px) { #destPill { font-size: .78rem; padding: .34rem .62rem; } }
 
-  /* destination / menu panel (OHANA sea .place-pulldown glass) */
-  #menu { position: fixed; top: 57px; left: calc(50% - max(0px, 242px - 50vw)); transform: translateX(-50%); z-index: 60; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
+  /* destination / menu panel (OHANA sea .place-pulldown glass).
+     The <nav> itself lives at body level, NOT inside .stage: .stage is a
+     root-level stacking context (z-index 1), so a menu inside it can
+     never rise above the body-level overlays — it used to open hidden
+     behind the results screen (#results, z 60). At body level z 68
+     keeps it above #results (60), #listPanel (55) and the voice panel
+     (65), and below the zoom modal (#zoom, z 70) and toast (80). */
+  #menu { position: fixed; top: 57px; left: calc(50% - max(0px, 242px - 50vw)); transform: translateX(-50%); z-index: 68; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
   #menu.open { display: flex; }
   .destItem { font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.45); border-radius: 10px; padding: 9px 13px; cursor: pointer; color: #fff; text-shadow: 0 1px 5px rgba(0,30,55,.35); text-decoration: none; display: block; width: 100%; }
   .destItem.cur { background: rgba(255,233,168,.22); border-color: rgba(255,217,106,.8); color: #ffe9a8; }
@@ -350,15 +356,6 @@
     <button id="destPill" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" stroke="rgba(255,255,255,.9)" stroke-width="1.2" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6" fill="rgba(3,34,54,.55)" stroke="none"/></svg><span>OHANAビーチ</span><span class="pin-caret" aria-hidden="true">▾</span></button>
   </div>
 
-  <nav id="menu" aria-label="メニュー">
-    <button class="destItem" type="button" id="menuRestart">🔮 最初から占う</button>
-    <button class="destItem" type="button" id="menuList">🐾 カード一覧</button>
-    <div class="destHead">行き先</div>
-    <a class="destItem" href="../index.html">🏝 OHANA島</a>
-    <a class="destItem" href="../kai.html">OHANA海🐠</a>
-    <span class="destItem cur" aria-current="page">OHANAビーチ🏖</span>
-  </nav>
-
   <section class="playSection">
     <div class="stageArea" id="stageArea">
       <div class="guide"><p id="guideText"></p></div>
@@ -367,6 +364,18 @@
     </div>
   </section>
 </div>
+
+<!-- destination / menu panel: body level on purpose — inside .stage it
+     is trapped in the stage's stacking context (root z 1) and opens
+     behind the results screen. See the #menu rule in the CSS. -->
+<nav id="menu" aria-label="メニュー">
+  <button class="destItem" type="button" id="menuRestart">🔮 最初から占う</button>
+  <button class="destItem" type="button" id="menuList">🐾 カード一覧</button>
+  <div class="destHead">行き先</div>
+  <a class="destItem" href="../index.html">🏝 OHANA島</a>
+  <a class="destItem" href="../kai.html">OHANA海🐠</a>
+  <span class="destItem cur" aria-current="page">OHANAビーチ🏖</span>
+</nav>
 
 <section id="zoom" aria-hidden="true">
   <button id="zoomBack" type="button" aria-label="閉じる"></button>
