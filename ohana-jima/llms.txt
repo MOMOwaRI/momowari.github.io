@@ -78,7 +78,7 @@ OHANA海の海面には、次の登録モノ・ヒト・コトが泡（バブル
 ## OHANAビーチとOHANA CAT TAROT
 
 - OHANAビーチ： https://momowari.github.io/ohana-jima/beach.html
-- OHANA島の一部にある、夕日の浜辺のページ。OHANA CAT TAROTの入口になっている
+- OHANA島の一部にある、夕日の浜辺のページ。OHANA CAT TAROTの入口になっている（このURLを開くと、そのままOHANA CAT TAROTのカード画面へ移動する）
 - OHANA CAT TAROT： https://momowari.github.io/ohana-jima/tarot/
 - 実在の猫モカ（ラグドール風・ブルーアイの猫）が、タロット全78枚の主人公をつとめる猫タロット。絵は水彩と鉛筆画の絵本風で、細いアンティークゴールドの額縁で統一されている
 - 遊び方：カードを指やマウスでなでてシャッフルし、好きな枚数（最大10枚）を引いて、タップでめくる。正位置・逆位置とカードの意味が表示され、カード一覧から全78枚の意味も読める

@@ -41,19 +41,17 @@
   .loginBtn { flex: 0 0 auto; height: 28px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; color: #4a4038; background: rgba(255,252,245,.92); border: none; border-radius: 999px; padding: 0 12px; text-decoration: none; box-shadow: 0 3px 10px rgba(40,25,5,.25); white-space: nowrap; }
 
   /* destination pill — the OHANA sea (.place-pin) way: small, translucent,
-     quiet, at the very top of the screen (sea: top edge 12.8px, height
-     37.6px, font 12.48px at 390px wide). The sea has no top bar; here the
-     pill sits IN the 38px bar row, centred in the bar's free space —
-     viewport-centring would overlap the login button's tap area
-     (measured: login starts at x=224, a centred pill ends at x=265) */
-  .pillBand { position: absolute; top: 0; height: 38px; left: 74px; right: 178px; display: flex; align-items: center; justify-content: center; z-index: 40; pointer-events: none; }
+     quiet, floating at the top of the screen at the viewport's true centre,
+     exactly like the sea (top edge 12.8px = safe-area + .8rem, height
+     37.6px, font 12.48px at 390px wide, left 50% + translateX(-50%)) */
+  .pillBand { position: absolute; top: calc(env(safe-area-inset-top, 0px) + .8rem); left: 50%; transform: translateX(-50%); z-index: 40; pointer-events: none; }
   #destPill { pointer-events: auto; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.35rem; padding: .38rem .8rem; font: inherit; font-size: .84rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.20); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); text-shadow: 0 1px 6px rgba(0,30,55,.45); box-shadow: 0 4px 14px rgba(0,25,45,.14); white-space: nowrap; }
   #destPill .pin-caret { font-size: .68rem; transition: transform .25s ease; }
   #destPill[aria-expanded="true"] .pin-caret { transform: rotate(180deg); }
   @media (max-width: 560px) { #destPill { font-size: .78rem; padding: .34rem .62rem; } }
 
   /* destination / menu panel (OHANA sea .place-pulldown glass) */
-  #menu { position: fixed; top: 45px; left: calc(50% - 52px); transform: translateX(-50%); z-index: 60; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
+  #menu { position: fixed; top: 57px; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
   #menu.open { display: flex; }
   .destItem { font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.45); border-radius: 10px; padding: 9px 13px; cursor: pointer; color: #fff; text-shadow: 0 1px 5px rgba(0,30,55,.35); text-decoration: none; display: block; width: 100%; }
   .destItem.cur { background: rgba(255,233,168,.22); border-color: rgba(255,217,106,.8); color: #ffe9a8; }
@@ -255,8 +253,7 @@
     <div class="destHead">行き先</div>
     <a class="destItem" href="../index.html">🏝 OHANA島</a>
     <a class="destItem" href="../kai.html">OHANA海🐠</a>
-    <a class="destItem" href="../beach.html">OHANAビーチ🏖</a>
-    <span class="destItem cur" aria-current="page">OHANA CAT TAROT</span>
+    <span class="destItem cur" aria-current="page">OHANAビーチ🏖</span>
   </nav>
 
   <section class="playSection">
