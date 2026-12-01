@@ -987,6 +987,15 @@
       .comment-form input::placeholder{ color:rgba(255,255,255,.55); }
       .comment-send{ color:#ffe9a8; }
       .empty-note{ color:rgba(255,255,255,.88); }
+      /* OHANAの声をはっきりと (2026-12-02): the pulldown's way —
+         the panel's words carry their own shadow, so the voices
+         read on bright water too. Scoped to the voice panel; the
+         ship's item comments keep their own face. Same values as
+         the tarot page's voice panel. */
+      .voice-panel{ text-shadow:0 1px 3px rgba(8,18,42,.65), 0 1px 9px rgba(8,18,42,.5); }
+      .voice-panel button, .voice-panel .comment-form input{ text-shadow:0 1px 3px rgba(8,18,42,.65), 0 1px 9px rgba(8,18,42,.5); }
+      .voice-panel .comment-item{ background:rgba(255,255,255,.22); }
+      .voice-panel .comment-form input::placeholder{ color:rgba(255,255,255,.78); }
       .place-pulldown{
         background:rgba(255,255,255,.20);
         backdrop-filter:blur(10px) saturate(1.2); -webkit-backdrop-filter:blur(10px) saturate(1.2);
