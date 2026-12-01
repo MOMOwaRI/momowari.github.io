@@ -121,7 +121,7 @@
      card + a margin) so every card starts fully above the stage top,
      however deep its landing spot is; --dd is the per-card stagger. */
   .fanCard .drop { position: absolute; inset: 0; display: block; }
-  .fanCard .dropIn { animation: card-drop .8s cubic-bezier(.25,.9,.3,1) both; animation-delay: var(--dd, 0s); }
+  .fanCard .dropIn { animation: card-drop 1.5s cubic-bezier(.25,.9,.3,1) both; animation-delay: var(--dd, 0s); }
   @keyframes card-drop {
     0% { transform: translateY(var(--dy, -62vh)) rotate(-7deg); opacity: 0; }
     55% { opacity: 1; }
@@ -588,7 +588,7 @@
   function buildFan() {
     deckEl.innerHTML = ""; fan = [];
     var positions = scatterPositions(FAN);
-    for (var i = 0; i < FAN; i++) fan.push(makeFanCard(positions[i], false, i * 75));
+    for (var i = 0; i < FAN; i++) fan.push(makeFanCard(positions[i], false, i * 270));
   }
 
   // ── shuffle: Space stir() — two wide scatters (0ms / 480ms), landing at 980ms ──
