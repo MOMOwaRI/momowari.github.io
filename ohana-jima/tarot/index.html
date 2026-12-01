@@ -40,16 +40,18 @@
   .topSpacer { flex: 1; }
   .loginBtn { flex: 0 0 auto; height: 28px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; color: #4a4038; background: rgba(255,252,245,.92); border: none; border-radius: 999px; padding: 0 12px; text-decoration: none; box-shadow: 0 3px 10px rgba(40,25,5,.25); white-space: nowrap; }
 
-  /* destination pill band (total 54px incl. padding) */
-  .pillBand { flex: 0 0 auto; padding: 10px 16px; display: flex; justify-content: center; z-index: 40; }
-  #destPill { height: 34px; padding: 7px 16px; font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: .04em; color: #fff; background: rgba(70,80,130,.38); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-shadow: 0 1px 6px rgba(20,12,40,.5); white-space: nowrap; }
+  /* destination pill band (total 54px incl. padding) — pill wears the
+     OHANA sea (.place-pin-btn) glass: small, translucent, quiet */
+  .pillBand { flex: 0 0 auto; padding: 8px 16px; display: flex; justify-content: center; z-index: 40; }
+  #destPill { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.35rem; padding: .38rem .8rem; font: inherit; font-size: .84rem; font-weight: 700; letter-spacing: .04em; color: #fff; background: rgba(255,255,255,.20); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); text-shadow: 0 1px 6px rgba(0,30,55,.45); box-shadow: 0 4px 14px rgba(0,25,45,.14); white-space: nowrap; }
+  @media (max-width: 560px) { #destPill { font-size: .78rem; padding: .34rem .62rem; } }
 
-  /* destination / menu panel (island design) */
-  #menu { position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(255,251,240,.97); border: 1.5px solid #e5d9bd; border-radius: 14px; box-shadow: 0 10px 28px rgba(60,40,10,.3); padding: 10px; width: min(340px, 92vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 8px; }
+  /* destination / menu panel (OHANA sea .place-pulldown glass) */
+  #menu { position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
   #menu.open { display: flex; }
-  .destItem { font: inherit; font-size: 15.5px; text-align: left; background: #fff; border: 1.5px solid #e5d9bd; border-radius: 10px; padding: 10px 14px; cursor: pointer; color: #4a3826; text-decoration: none; display: block; width: 100%; }
-  .destItem.cur { background: #fdf3d8; border-color: #d9b45b; font-weight: 700; }
-  .destHead { font-size: 12px; font-weight: 700; color: #8a715a; margin: 4px 2px 0; }
+  .destItem { font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.45); border-radius: 10px; padding: 9px 13px; cursor: pointer; color: #fff; text-shadow: 0 1px 5px rgba(0,30,55,.35); text-decoration: none; display: block; width: 100%; }
+  .destItem.cur { background: rgba(255,233,168,.22); border-color: rgba(255,217,106,.8); color: #ffe9a8; }
+  .destHead { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 6px rgba(0,30,55,.4); margin: 2px 0; }
 
   /* play section: height formula matches the Space (100dvh - 112px) */
   .playSection { height: calc(100dvh - 112px - env(safe-area-inset-top)); min-height: 340px; margin: 20px auto 0; padding: 0 16px 110px; width: 100%; max-width: 800px; display: flex; flex-direction: column; }
