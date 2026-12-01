@@ -39,6 +39,11 @@
   .paw { font-size: 15px; color: #d9a441; text-shadow: 0 1px 6px rgba(255,255,255,.5); }
   .topSpacer { flex: 1; }
   .loginBtn { flex: 0 0 auto; height: 28px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; color: #4a4038; background: rgba(255,252,245,.92); border: none; border-radius: 999px; padding: 0 12px; text-decoration: none; box-shadow: 0 3px 10px rgba(40,25,5,.25); white-space: nowrap; }
+  /* login state area: its contents follow the island login state —
+     guest sees ログイン／無料会員登録, a member sees マイページ／
+     ログアウト (the OHANA海 arrangement, in this bar's pill style) */
+  #loginArea { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; }
+  .logoutBtn { flex: 0 0 auto; height: 28px; display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; color: #4a4038; background: rgba(255,252,245,.55); border: none; border-radius: 999px; padding: 0 7px; text-decoration: none; box-shadow: 0 3px 10px rgba(40,25,5,.18); white-space: nowrap; }
 
   /* destination pill — the OHANA sea (.place-pin) way: small, translucent,
      quiet, floating at the top of the screen at the viewport's true centre,
@@ -277,7 +282,7 @@
     <button class="burger" id="burger" type="button" aria-label="メニュー">☰</button>
     <span class="paw" aria-hidden="true"><svg width="17" height="16" viewBox="0 0 24 22" fill="#d9a441"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><ellipse cx="3.6" cy="9.5" rx="2.1" ry="2.7" transform="rotate(-18 3.6 9.5)"/><ellipse cx="8" cy="5.6" rx="2.2" ry="2.9" transform="rotate(-6 8 5.6)"/><ellipse cx="12.9" cy="4.6" rx="2.2" ry="2.9"/><ellipse cx="17.6" cy="6.4" rx="2.1" ry="2.8" transform="rotate(14 17.6 6.4)"/><ellipse cx="20.9" cy="10.6" rx="2" ry="2.6" transform="rotate(24 20.9 10.6)"/></svg></span>
     <div class="topSpacer"></div>
-    <a class="loginBtn" href="https://momowari.github.io/OHANA-share/mypage.html">ログイン／無料会員登録</a>
+    <span id="loginArea"><a class="loginBtn" href="https://momowari.github.io/OHANA-share/mypage.html">ログイン／無料会員登録</a></span>
   </header>
 
   <div class="pillBand">
@@ -957,6 +962,51 @@
   document.addEventListener("click", function (e) { if (!e.target.closest("#menu") && !e.target.closest("#burger") && !e.target.closest("#destPill")) closeMenu(); });
   document.getElementById("menuRestart").addEventListener("click", function () { closeMenu(); startShuffle(); });
 
+  /* ---------------- login: shared with OHANA島・OHANA海 ----------------
+     The login is the island's login (same Firebase, same origin), so a
+     member who is logged in anywhere on the island is logged in here
+     too — and the top bar must SAY so. Mirroring kai.html: a guest
+     sees only the login entry, a logged-in member sees マイページ／
+     ログアウト, and the wording always matches the real state. The
+     Firebase module at the end of this page feeds the state in
+     through __tarotSetUser; the actions themselves (__tarotSignIn /
+     __tarotSignOut / __tarotGoMypage) are kai's, unchanged. Guest is
+     the default until the module reports otherwise. */
+  var MYPAGE_URL = "https://momowari.github.io/OHANA-share/mypage.html";
+  var LOGIN_URL = "https://momowari.github.io/OHANA-share/login.html";
+  var isLoggedIn = false;
+  function updateLoginArea() {
+    var box = document.getElementById("loginArea");
+    if (!box) return;
+    if (!isLoggedIn) {
+      box.innerHTML = '<a class="loginBtn" href="' + MYPAGE_URL + '" data-login="1">ログイン／無料会員登録</a>';
+    } else {
+      box.innerHTML = '<a class="loginBtn" href="' + MYPAGE_URL + '" data-mypage="1">マイページ</a>'
+        + '<a class="logoutBtn" href="#" data-logout="1">ログアウト</a>';
+    }
+  }
+  /* the port the Firebase module hands the login state through */
+  window.__tarotSetUser = function (info) {
+    isLoggedIn = !!info;
+    updateLoginArea();
+  };
+  /* ログイン = その場でGoogleログイン（海と同じ）。失敗したら
+     マッチング側の入口 (login.html) を開く。マイページ = 海と
+     同じ飛び先の決め方を __tarotGoMypage が担う */
+  document.addEventListener("click", function (e) {
+    var li = e.target.closest ? e.target.closest("[data-login]") : null;
+    if (li) { e.preventDefault(); if (window.__tarotSignIn) window.__tarotSignIn(); else window.open(MYPAGE_URL, "_blank", "noopener"); return; }
+    var mp = e.target.closest ? e.target.closest("[data-mypage]") : null;
+    if (mp) { e.preventDefault(); if (window.__tarotGoMypage) window.__tarotGoMypage(); else window.open(MYPAGE_URL, "_blank", "noopener"); return; }
+    var lo = e.target.closest ? e.target.closest("[data-logout]") : null;
+    if (lo) {
+      e.preventDefault();
+      isLoggedIn = false;
+      updateLoginArea();
+      if (window.__tarotSignOut) { try { window.__tarotSignOut(); } catch (err) {} }
+    }
+  });
+
   // card list
   var listPanel = document.getElementById("listPanel");
   var listGrid = document.getElementById("listGrid");
@@ -1127,8 +1177,8 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, collection, addDoc, query, orderBy, limit, onSnapshot, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, query, orderBy, limit, onSnapshot, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 
 /* OHANAの声 本番接続: OHANA島・OHANA海と同じ Firebase (ohana-share)・
    デフォルトアプリで接続し、ログイン状態と OHANAの声 (islandChat) を
@@ -1152,7 +1202,7 @@ var firebaseConfig = {
   messagingSenderId: "825904150210",
   appId: "1:825904150210:web:4ae90f047ac8cc761cad5b"
 };
-var auth = null, db = null, meUser = null, myNickname = "";
+var auth = null, db = null, meUser = null, myNickname = "", hasIslandDoc = false;
 try {
   var app = initializeApp(firebaseConfig);
   auth = getAuth(app);
@@ -1162,18 +1212,39 @@ try {
 if (auth && db) {
   onAuthStateChanged(auth, async function (user) {
     meUser = user || null;
-    myNickname = "";
+    myNickname = ""; hasIslandDoc = false;
     if (user) {
       var nickname = (user.displayName || "メンバー").slice(0, 20);
       try {
         var snap = await getDoc(doc(db, "islandUsers", user.uid));
-        if (snap.exists()) { var d = snap.data(); if (d && d.nickname) nickname = d.nickname; }
+        if (snap.exists()) { hasIslandDoc = true; var d = snap.data(); if (d && d.nickname) nickname = d.nickname; }
       } catch (e) {}
       myNickname = nickname;
+      if (window.__tarotSetUser) window.__tarotSetUser({ nickname: nickname, uid: user.uid });
+    } else {
+      if (window.__tarotSetUser) window.__tarotSetUser(null);
     }
     startChat();
     renderChat();
   });
+
+  /* ログインまわりの実体は海 (kai.html) と同一: その場でGoogle
+     ログイン、ログアウトは島の在席を消してから signOut、
+     マイページは本人のページへ (無ければ登録の入口へ) */
+  window.__tarotSignIn = async function () {
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch (e) { window.open(MYPAGE_BASE + "login.html", "_blank", "noopener"); }
+  };
+  window.__tarotSignOut = async function () {
+    try { if (meUser && hasIslandDoc) await setDoc(doc(db, "islandUsers", meUser.uid), { at: null, atTs: null }, { merge: true }); } catch (e) {}
+    try { await signOut(auth); } catch (e) {}
+  };
+  window.__tarotGoMypage = async function () {
+    if (!meUser) { window.__tarotSignIn(); return; }
+    if (meUser.uid === OWNER_UID) { location.href = MYPAGE_BASE + "members/momowari.html"; return; }
+    try { var snap = await getDoc(doc(db, "profiles", meUser.uid)); if (snap.exists()) { location.href = MYPAGE_BASE + "member.html?id=" + encodeURIComponent(meUser.uid); return; } } catch (e) {}
+    location.href = MYPAGE_BASE + "login.html";
+  };
 
   var chatStarted = false;
   /* the latest chat messages as last seen. canDelete is computed at
