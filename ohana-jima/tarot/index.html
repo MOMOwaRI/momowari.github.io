@@ -173,6 +173,36 @@
   /* Space: a round glass ↻ button closes the results view */
   #resAgain { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 4px auto 0; border-radius: 50%; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.42); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 10px 24px rgba(15,8,35,.35); }
 
+  /* ── per-card insight field (Space InsightField): label in gold,
+     a glass textarea and a round glass send button that turns into
+     送信済み once the current words are sent ── */
+  .insight { margin-top: 12px; }
+  .insight .ilabel { font-size: 14px; font-weight: 700; color: #ffe9a8; }
+  .insight .irow { display: flex; align-items: flex-end; gap: 8px; margin-top: 4px; }
+  .insight textarea { flex: 1; min-width: 0; resize: none; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.42); color: #fff; border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 16px; line-height: 1.6; }
+  .insight textarea:focus { outline: 2px solid #ffd76a; }
+  .insight .isend { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.34); color: #fff; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 12px; font-weight: 700; letter-spacing: .18em; cursor: pointer; }
+
+  /* ── supplemental card (Space): after the main cards, one more card
+     can be drawn — pick from three backs, flip it where it lies ── */
+  .suppCard { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.38); border-radius: 20px; padding: 16px; margin-bottom: 12px; backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 16px 40px rgba(0,15,30,.45); text-align: center; }
+  .suppCard[hidden] { display: none; }
+  .suppTitle { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 16px; font-weight: 700; color: #ffe9a8; margin: 0; }
+  .suppRow { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+  .suppBack { width: 64px; flex: 0 0 auto; padding: 0; border: none; background: none; cursor: pointer; }
+  .suppBack .suppSway { display: block; aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; border: 1px solid rgba(176,141,63,.6); box-shadow: 0 8px 18px rgba(15,8,35,.35); animation: sway 9s ease-in-out infinite; transform-origin: 50% 85%; }
+  .suppBack img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .suppFlipWrap { position: relative; display: block; width: 96px; aspect-ratio: 2/3; margin: 12px auto 0; padding: 0; border: none; background: none; cursor: pointer; }
+  .suppFlipWrap .fface.fback { box-shadow: 0 0 0 2px rgba(255,215,106,.8), 0 10px 24px rgba(15,8,35,.45); }
+  .suppFlipWrap.rev .fface.ffront img { transform: rotate(180deg); }
+
+  /* ── MOMOwaRI AI panel (Space MomowariPanel): paw mark + title on a
+     glass card, in the same place at the end of the results page ── */
+  .momoPanel { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.38); border-radius: 20px; padding: 16px; margin-bottom: 12px; backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 16px 40px rgba(0,15,30,.45); }
+  .momoHead { display: flex; align-items: center; gap: 8px; }
+  .momoHead h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 18px; font-weight: 700; margin: 0; letter-spacing: .04em; }
+  .momoNote { margin: 12px 0 0; font-size: 15px; line-height: 1.85; color: rgba(255,255,255,.88); }
+
   /* card list overlay */
   #listPanel { position: fixed; inset: 0; z-index: 55; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
   #listPanel.open { display: flex; }
@@ -229,7 +259,7 @@
     .flipInner { transition: none; }
     .fanCard { transition: none; }
     .guide p { transition: none; }
-    .sway, .fanFade, #zoom.open .zoomCard { animation: none; }
+    .sway, .fanFade, #zoom.open .zoomCard, .suppSway { animation: none; }
   }
 </style>
 </head>
@@ -288,6 +318,18 @@
   </div>
   <div class="resScroll">
     <div id="resCards"></div>
+    <div class="suppCard" id="suppPick" hidden>
+      <p class="suppTitle">補足</p>
+      <div class="suppRow" id="suppRow"></div>
+    </div>
+    <div class="suppCard" id="suppFlip" hidden>
+      <p class="suppTitle">補足</p>
+      <button class="suppFlipWrap" id="suppFlipBtn" type="button" aria-label="補足カードをめくる"></button>
+    </div>
+    <section class="momoPanel" aria-label="MOMOwaRI AIのリーディング">
+      <div class="momoHead"><svg viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="#ffd76a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9.5" cy="24.5" rx="2.7" ry="3.9" transform="rotate(-16 9.5 24.5)"/><ellipse cx="17.3" cy="16.8" rx="2.8" ry="4.1" transform="rotate(-6 17.3 16.8)"/><ellipse cx="30.7" cy="16.8" rx="2.8" ry="4.1" transform="rotate(6 30.7 16.8)"/><ellipse cx="38.5" cy="24.5" rx="2.7" ry="3.9" transform="rotate(16 38.5 24.5)"/><path d="M14.8 37.6c0-4.9 4.1-8.3 9.2-8.3s9.2 3.4 9.2 8.3c0 3.5-2.5 5.3-5.4 5.3-1.5 0-2.4-.6-3.8-.6s-2.3.6-3.8.6c-2.9 0-5.4-1.8-5.4-5.3Z"/></svg><h3>MOMOwaRI AI</h3></div>
+      <p class="momoNote">MOMOwaRI AIの読みは、Web版では準備中です。いまは、カード1枚ごとの意味と、あなたの「気づくこと」で読み解いてみてください。</p>
+    </section>
     <button id="resAgain" type="button" aria-label="もういちど占う">↻</button>
   </div>
 </section>
@@ -572,8 +614,13 @@
     return "現在から未来へ";
   }
   function labelFor(item) {
-    var idx = drawn.indexOf(item);
-    var meaning = positionMeaning(idx, drawn.length);
+    // Space: the supplemental card is labelled 補足 and stays out of
+    // the main cards' numbering (positions are counted over the main
+    // cards only, so 過去/現在/未来 never shifts when it is added)
+    if (item.supp) return "補足";
+    var mains = drawn.filter(function (d) { return !d.supp; });
+    var idx = mains.indexOf(item);
+    var meaning = positionMeaning(idx, mains.length);
     return (idx + 1) + "枚目" + (meaning ? "（" + meaning + "）" : "");
   }
   function onFanClick(fc) {
@@ -588,7 +635,7 @@
     stopGuide();
     var card = CARDS[order[drawPtr++]];
     var rev = Math.random() < 0.5;
-    var item = { card: card, rev: rev, flipped: false, fanId: fc.id };
+    var item = { card: card, rev: rev, flipped: false, fanId: fc.id, insight: "", insightSent: undefined };
     drawn.push(item);
     fc.item = item;
     fc.el.classList.add("drawn", "still");
@@ -622,6 +669,19 @@
   window.__onFaces = function () {
     fan.forEach(function (fc) { if (fc.item) applyFace(fc.item, fc); });
     if (zoomItem) fillZoomImg(zoomItem);
+    if (resultsShown) {
+      // refresh the results images in place (no re-render, so words
+      // being written in an insight field are never disturbed)
+      var figs = document.querySelectorAll("#resStrip figure img");
+      drawn.forEach(function (item, i) {
+        if (figs[i] && item.flipped) figs[i].src = faceOf(item.card) || BACK;
+      });
+      var s = supplementalItem();
+      if (s && !s.flipped && !suppFlip.hidden) {
+        var fim = suppFlipBtn.querySelector(".ffront img");
+        if (fim) fim.src = faceOf(s.card) || BACK;
+      }
+    }
     buildList();
   };
 
@@ -704,6 +764,17 @@
       ctx.textContent = "あなたの言葉：" + contextWords.map(function (w) { return "「" + w + "」"; }).join(" ");
       ctx.hidden = false;
     } else { ctx.hidden = true; ctx.textContent = ""; }
+    renderResults();
+    resultsEl.classList.add("open");
+    resultsEl.setAttribute("aria-hidden", "false");
+    resultsEl.querySelector(".resScroll").scrollTop = 0;
+  }
+  // Renders the whole results page from the current drawn state:
+  // the lined-up strip, one article per flipped card (each with its
+  // 「このカードから気づくこと」 field), and the supplemental area —
+  // the same composition as the Space's results phase. Re-run when
+  // the supplemental card is drawn or flipped.
+  function renderResults() {
     var strip = document.getElementById("resStrip");
     strip.innerHTML = "";
     var wrap = document.getElementById("resCards");
@@ -711,14 +782,18 @@
     drawn.forEach(function (item) {
       var fig = document.createElement("figure");
       var img = document.createElement("img");
-      img.src = faceOf(item.card) || BACK;
-      img.alt = item.card.j;
-      if (item.rev) img.className = "rev";
+      img.src = item.flipped ? (faceOf(item.card) || BACK) : BACK;
+      img.alt = item.flipped ? item.card.j : "裏向きのカード";
+      if (item.flipped && item.rev) img.className = "rev";
       var cap = document.createElement("figcaption");
       cap.textContent = labelFor(item);
       fig.appendChild(img); fig.appendChild(cap);
-      fig.addEventListener("click", function () { openZoom(item); });
+      fig.addEventListener("click", function () {
+        if (item.flipped) openZoom(item);
+        else if (item.supp) flipSupplemental();
+      });
       strip.appendChild(fig);
+      if (!item.flipped) return;
       var art = document.createElement("article");
       art.className = "resCard";
       art.innerHTML =
@@ -727,7 +802,10 @@
         "<span class=\"rorient\"></span></div>" +
         "<div class=\"rkw\"></div>" +
         "<p class=\"rmean\"></p>" +
-        "<div class=\"rsoon\"></div>";
+        "<div class=\"rsoon\"></div>" +
+        "<div class=\"insight\"><span class=\"ilabel\">このカードから気づくこと</span>" +
+        "<div class=\"irow\"><textarea rows=\"2\"></textarea>" +
+        "<button type=\"button\" class=\"isend\"></button></div></div>";
       art.querySelector(".rpos").textContent = labelFor(item);
       art.querySelector(".rname").textContent = item.card.j;
       art.querySelector(".ren").textContent = item.card.e;
@@ -737,12 +815,96 @@
       art.querySelector(".rkw").textContent = item.card.k;
       art.querySelector(".rmean").textContent = item.rev ? item.card.r : item.card.u;
       art.querySelector(".rsoon").textContent = item.card.img === 0 ? "このカードの絵は制作中です。完成したらここに現れます。" : "";
+      // the visitor's own words for this card (Space InsightField):
+      // typing keeps them on the item; 送る marks the current words
+      // as sent and the button reads 送信済み until they change
+      var ta = art.querySelector("textarea");
+      ta.value = item.insight || "";
+      ta.setAttribute("aria-label", labelFor(item) + "（" + item.card.j + "）から気づくこと");
+      var sendBtn = art.querySelector(".isend");
+      function syncSend() {
+        var sent = item.insightSent !== undefined && item.insightSent === (item.insight || "");
+        sendBtn.textContent = sent ? "送信済み" : "送る";
+        sendBtn.setAttribute("aria-label", sent ? "気づきを送信済み" : "気づきを送信する");
+      }
+      ta.addEventListener("input", function () { item.insight = ta.value; syncSend(); });
+      sendBtn.addEventListener("click", function () { item.insightSent = item.insight || ""; syncSend(); });
+      syncSend();
       wrap.appendChild(art);
     });
-    resultsEl.classList.add("open");
-    resultsEl.setAttribute("aria-hidden", "false");
-    resultsEl.querySelector(".resScroll").scrollTop = 0;
+    renderSupplemental();
   }
+
+  // ── supplemental card (Space): after the main cards are read, one
+  //    more card can be drawn from three backs and flipped where it
+  //    lies; once flipped it joins the strip and gets its own article ──
+  var suppPick = document.getElementById("suppPick");
+  var suppFlip = document.getElementById("suppFlip");
+  var suppFlipBtn = document.getElementById("suppFlipBtn");
+  function supplementalItem() {
+    for (var i = 0; i < drawn.length; i++) if (drawn[i].supp) return drawn[i];
+    return null;
+  }
+  function renderSupplemental() {
+    var s = supplementalItem();
+    if (!s && drawPtr < order.length) {
+      suppPick.hidden = false;
+      var row = document.getElementById("suppRow");
+      row.innerHTML = "";
+      [0, 1, 2].forEach(function (n) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "suppBack";
+        b.setAttribute("aria-label", "補足カードを引く");
+        var sp = document.createElement("span");
+        sp.className = "suppSway";
+        sp.style.animationDuration = (8 + n * 1.3) + "s";
+        sp.style.animationDelay = (-n * 1.17) + "s";
+        var im = document.createElement("img");
+        im.src = BACK;
+        im.alt = "";
+        sp.appendChild(im);
+        b.appendChild(sp);
+        b.addEventListener("click", drawSupplemental);
+        row.appendChild(b);
+      });
+    } else {
+      suppPick.hidden = true;
+    }
+    if (s && !s.flipped) {
+      suppFlip.hidden = false;
+      suppFlipBtn.className = "suppFlipWrap" + (s.rev ? " rev" : "");
+      suppFlipBtn.innerHTML =
+        "<span class=\"flipScene\"><span class=\"flipInner\">" +
+          "<span class=\"fface fback\"><img alt=\"\" src=\"" + BACK + "\"></span>" +
+          "<span class=\"fface ffront\"><img alt=\"\"></span>" +
+        "</span></span>";
+      var fim = suppFlipBtn.querySelector(".ffront img");
+      fim.src = faceOf(s.card) || BACK;
+      fim.alt = s.card.j;
+    } else {
+      suppFlip.hidden = true;
+    }
+  }
+  function drawSupplemental() {
+    if (!resultsShown || supplementalItem() || drawPtr >= order.length) return;
+    var card = CARDS[order[drawPtr++]];
+    drawn.push({ card: card, rev: Math.random() < 0.5, flipped: false, fanId: -2, supp: true, insight: "", insightSent: undefined });
+    renderResults();
+  }
+  function flipSupplemental() {
+    var s = supplementalItem();
+    if (!s || s.flipped) return;
+    s.flipped = true;
+    var inner = suppFlipBtn.querySelector(".flipInner");
+    if (inner && !suppFlip.hidden) {
+      inner.classList.add("flipped");
+      setTimeout(renderResults, 900);
+    } else {
+      renderResults();
+    }
+  }
+  suppFlipBtn.addEventListener("click", flipSupplemental);
   function hideResults() {
     resultsShown = false;
     document.body.classList.remove("results-open");
