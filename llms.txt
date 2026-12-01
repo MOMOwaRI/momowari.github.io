@@ -7,6 +7,7 @@
 - [OHANAシェア＊プロジェクト](https://momowari.github.io/OHANA-share/): 100円券でお買い物ができる、フリマ型の選べる物々交換
 - [OHANAメンバー募集・マイページ](https://momowari.github.io/OHANA-share/login.html): AIがあなたの紹介ページを無料で作ります
 - [OHANAのあゆみ](https://momowari.github.io/OHANA-share/ayumi.html): 2018年の始まりから今の形まで、考え方とnote記事の年表
+- [OHANA次世代共創プロジェクト](https://momowari.github.io/OHANA-share/jisedai.html): 学校の外で、子どもが自分の「やってみたい」に挑戦できる場所をつくる取り組み
 - [よくある質問](https://momowari.github.io/#faq): MOMOwaRIとは・お店の場所・駐車場・100円券・まつげパーマの予約について
 - [OHANA島](https://momowari.github.io/ohana-jima/): もうひとつの四国を歩いて巡るメタバース
 - [Lea Mahalo](https://momowari.github.io/Lea-Mahalo/): 美容師セレクトの雑貨＆古着（MAHALOビル1階）
