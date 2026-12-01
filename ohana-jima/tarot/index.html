@@ -57,7 +57,7 @@
      widths of 484px and up the shift is 0 and the pill sits at the
      true centre. Size, height and top stay the sea's values everywhere. */
   .pillBand { position: absolute; top: calc(env(safe-area-inset-top, 0px) + .8rem); left: calc(50% - max(0px, 242px - 50vw)); transform: translateX(-50%); z-index: 40; pointer-events: none; }
-  #destPill { pointer-events: auto; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.35rem; padding: .38rem .8rem; font: inherit; font-size: .84rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.20); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); text-shadow: 0 1px 6px rgba(0,30,55,.45); box-shadow: 0 4px 14px rgba(0,25,45,.14); white-space: nowrap; }
+  #destPill { pointer-events: auto; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.35rem; padding: .38rem .8rem; font: inherit; font-size: .84rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.20); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); text-shadow: 0 1px 3px rgba(0,25,50,.65), 0 1px 9px rgba(0,25,50,.5); box-shadow: 0 4px 14px rgba(0,25,45,.14); white-space: nowrap; }
   #destPill .pin-caret { font-size: .68rem; transition: transform .25s ease; }
   #destPill[aria-expanded="true"] .pin-caret { transform: rotate(180deg); }
   @media (max-width: 560px) { #destPill { font-size: .78rem; padding: .34rem .62rem; } }
@@ -71,9 +71,9 @@
      (65), and below the zoom modal (#zoom, z 70) and toast (80). */
   #menu { position: fixed; top: 57px; left: calc(50% - max(0px, 242px - 50vw)); transform: translateX(-50%); z-index: 68; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
   #menu.open { display: flex; }
-  .destItem { font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.45); border-radius: 10px; padding: 9px 13px; cursor: pointer; color: #fff; text-shadow: 0 1px 5px rgba(0,30,55,.35); text-decoration: none; display: block; width: 100%; }
+  .destItem { font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.45); border-radius: 10px; padding: 9px 13px; cursor: pointer; color: #fff; text-shadow: 0 1px 3px rgba(0,25,50,.6), 0 1px 7px rgba(0,25,50,.4); text-decoration: none; display: block; width: 100%; }
   .destItem.cur { background: rgba(255,233,168,.22); border-color: rgba(255,217,106,.8); color: #ffe9a8; }
-  .destHead { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 6px rgba(0,30,55,.4); margin: 2px 0; }
+  .destHead { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,25,50,.65), 0 1px 8px rgba(0,25,50,.45); margin: 2px 0; }
 
   /* play section: height formula matches the Space (100dvh - 112px).
      The pill is an overlay now, so the 112px top offset (38px bar +
@@ -86,7 +86,7 @@
   /* floating guide text: overlay at the top inside the stage (Space: top 4px, 0.88rem/2).
      Space timing: opacity cross-fades over 1.1s, one line at a time */
   .guide { position: absolute; left: 0; right: 0; top: 4px; z-index: 20; padding: 0 16px; text-align: center; pointer-events: none; }
-  .guide p { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 0.88rem; line-height: 2; letter-spacing: .08em; margin: 0; color: #fff6da; text-shadow: 0 2px 12px rgba(0,30,55,.8); opacity: 0; transition: opacity 1.1s ease; }
+  .guide p { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 0.88rem; line-height: 2; letter-spacing: .08em; margin: 0; color: #fff6da; white-space: pre-line; text-shadow: 0 1px 3px rgba(8,18,42,.7), 0 2px 14px rgba(8,18,42,.55); opacity: 0; transition: opacity 1.1s ease; }
   .guide p.on { opacity: 1; }
 
   /* ── deck fan — motion ported from the Space (theme.css) ──
@@ -141,7 +141,7 @@
   .badge { position: absolute; left: -6px; top: -6px; z-index: 6; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,215,106,.92); color: #4a3520; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(15,8,35,.4); }
   .badge[hidden] { display: none; }
 
-  .chip { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 7px 16px; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .chip { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 7px 16px; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-shadow: 0 1px 4px rgba(8,18,42,.6); }
   #againBtn { position: absolute; top: 2px; right: 6px; z-index: 26; }
   #againBtn[hidden] { display: none; }
 
@@ -188,7 +188,7 @@
   body.results-open #isleLogo, body.results-open .voiceBtn { z-index: 65; }
   .resHead { flex: 0 0 auto; width: 100%; max-width: 800px; margin: 0 auto; padding: 14px 16px 0; }
   .resScroll { flex: 1; overflow-y: auto; padding: 0 16px 24px; width: 100%; max-width: 800px; margin: 0 auto; }
-  .resCtx { font-size: 13px; color: #ffeec4; line-height: 1.7; margin: 0 0 10px; }
+  .resCtx { font-size: 13px; color: #ffeec4; line-height: 1.7; margin: 0 0 10px; text-shadow: 0 1px 3px rgba(8,18,42,.65), 0 1px 10px rgba(8,18,42,.5); }
   .resCtx[hidden] { display: none; }
   .resStrip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.38); border-radius: 16px; margin-bottom: 14px; backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 16px 40px rgba(0,15,30,.45); }
   .resStrip figure { margin: 0; flex: 0 0 auto; width: 44px; cursor: pointer; }
@@ -297,7 +297,7 @@
      fixed px so the logo never shrinks on narrower screens), line2
      indented 5.2em, world name 0.82rem gold; left .8rem,
      bottom safe-area + 3.2rem */
-  #isleLogo { position: fixed; left: .8rem; bottom: calc(env(safe-area-inset-bottom) + 3.2rem); z-index: 50; padding: 2px 4px; text-decoration: none; font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; line-height: 1.15; text-shadow: 0 2px 14px rgba(0,30,55,.65); }
+  #isleLogo { position: fixed; left: .8rem; bottom: calc(env(safe-area-inset-bottom) + 3.2rem); z-index: 50; padding: 2px 4px; text-decoration: none; font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; line-height: 1.15; text-shadow: 0 1px 3px rgba(8,18,42,.65), 0 2px 16px rgba(8,18,42,.6); }
   #isleLogo .l1 { display: block; white-space: nowrap; font-size: 17.16px; font-weight: 800; letter-spacing: .07em; color: #fff; }
   #isleLogo .l1 .star { color: #ffd76a; }
   #isleLogo .l2 { display: block; white-space: nowrap; padding-left: 5.2em; font-size: 17.16px; font-weight: 700; letter-spacing: .08em; color: #fff; opacity: .97; }
@@ -671,14 +671,14 @@
   // ── guide lines (Space GUIDE_LINES + timing: 600ms in, hold 3000ms
   //    (last line 4600ms), 900ms gap, 5000ms pause before looping) ──
   var GUIDE_LINES = [
-    "ここは、月明かりの浜辺。",
-    "MOMOwaRIが78枚のカードを広げる場所。",
-    "タロットは、未来を当てるものじゃない。",
-    "今の気持ちを映す、小さな鏡。",
-    "心に浮かんだことを思いながら、混ぜてみて。",
-    "カードは、ぜんぶで78枚。",
-    "引いた後は、MOMOwaRI AIが読みを聞かせてくれます。",
-    "好きな枚数をどうぞ。"
+    "ここは、\n月明かりの浜辺。",
+    "MOMOwaRIが78枚のカードを\n広げる場所。",
+    "タロットは、\n未来を当てるものじゃない。",
+    "今の気持ちを映す、\n小さな鏡。",
+    "心に浮かんだことを思いながら、\n混ぜてみて。",
+    "カードは、\nぜんぶで78枚。",
+    "引いた後は、MOMOwaRI AIが\n読みを聞かせてくれます。",
+    "好きな枚数を\nどうぞ。"
   ];
   var guideTimer = null, guideActive = false;
   function startGuide() {
