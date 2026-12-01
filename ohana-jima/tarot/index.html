@@ -123,8 +123,7 @@
      the panel's top-right on a 44px target so it can never be buried */
   #zoom { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; padding: 16px; }
   #zoom.open { display: flex; }
-  #zoomBack { position: absolute; inset: 0; border: none; padding: 0; background: rgba(10,10,40,.55); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); cursor: default; opacity: 0; transition: opacity .25s ease; }
-  #zoom.open #zoomBack { opacity: 1; }
+  #zoomBack { position: absolute; inset: 0; border: none; padding: 0; background: rgba(10,10,40,.55); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); cursor: default; }
   @keyframes deal-in { from { opacity: 0; transform: translateY(26px) scale(.9) rotate(-3deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); } }
   .zoomCard { position: relative; width: min(430px, 94vw); max-height: 86dvh; overflow-y: auto; background: rgba(30,24,58,.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.28); border-radius: 20px; padding: 14px 16px; box-shadow: 0 16px 40px rgba(0,15,30,.5); color: #fff; }
   #zoom.open .zoomCard { animation: deal-in .55s cubic-bezier(.22,1,.36,1) both; }
@@ -136,7 +135,8 @@
   .zoomCard h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 20px; margin: 2px 34px; text-align: center; letter-spacing: .06em; }
   .zen { text-align: center; font-size: 13px; color: #d9c9a8; letter-spacing: .12em; margin-bottom: 6px; }
   .zorientRow { text-align: center; }
-  .zorient { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(246,207,125,.9); color: #43331a; margin-bottom: 7px; }
+  .zorient { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255,215,106,.25); color: #ffe9a8; margin-bottom: 7px; }
+  .zorient.rev { background: rgba(183,166,217,.35); color: #fff; }
   .zctx { font-size: 13px; color: #ffeec4; margin-bottom: 6px; line-height: 1.7; }
   .zctx[hidden] { display: none; }
   .zkw { font-size: 12px; color: #ffeec4; margin-bottom: 6px; text-align: center; }
@@ -146,27 +146,34 @@
   /* ── results: drawn cards line up after every card is flipped and the
      close-up is closed (Space results phase). Strip cards are 44px wide
      like the Space's lined-up row; tapping one reopens its close-up ── */
-  #results { position: fixed; inset: 0; z-index: 60; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
-  #results.open { display: flex; animation: res-fade .35s ease both; }
-  @keyframes res-fade { from { opacity: 0; } to { opacity: 1; } }
-  .resScroll { flex: 1; overflow-y: auto; padding: 14px 16px 24px; width: 100%; max-width: 800px; margin: 0 auto; }
+  /* Space done phase: the stage goes away and the results sit directly
+     on the beach background under the same top bar — no overlay tint,
+     no fade; the phase swap is instant */
+  #results { position: fixed; top: 38px; left: 0; right: 0; bottom: 0; z-index: 60; display: none; flex-direction: column; }
+  #results.open { display: flex; }
+  body.results-open .playSection { visibility: hidden; }
+  body.results-open #isleLogo, body.results-open .voiceBtn { z-index: 65; }
+  .resHead { flex: 0 0 auto; width: 100%; max-width: 800px; margin: 0 auto; padding: 14px 16px 0; }
+  .resScroll { flex: 1; overflow-y: auto; padding: 0 16px 24px; width: 100%; max-width: 800px; margin: 0 auto; }
   .resCtx { font-size: 13px; color: #ffeec4; line-height: 1.7; margin: 0 0 10px; }
   .resCtx[hidden] { display: none; }
-  .resStrip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; margin-bottom: 14px; }
+  .resStrip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.38); border-radius: 16px; margin-bottom: 14px; backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 16px 40px rgba(0,15,30,.45); }
   .resStrip figure { margin: 0; flex: 0 0 auto; width: 44px; cursor: pointer; }
   .resStrip img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; border: 1px solid rgba(233,201,132,.6); display: block; background: rgba(255,255,255,.08); }
   .resStrip img.rev { transform: rotate(180deg); }
   .resStrip figcaption { font-size: 10px; font-weight: 700; text-align: center; margin-top: 3px; color: rgba(255,255,255,.85); line-height: 1.3; }
-  .resCard { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; }
+  .resCard { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.38); border-radius: 20px; padding: 16px; margin-bottom: 12px; backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 16px 40px rgba(0,15,30,.45); }
+  .resCard .rhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
   .resCard .rpos { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #ffd76a; }
-  .resCard h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 18px; margin: 2px 0 0; letter-spacing: .04em; }
+  .resCard h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 18px; margin: 0; letter-spacing: .04em; }
   .resCard h3 .ren { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.7); margin-left: 8px; letter-spacing: .08em; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; }
-  .resCard .rorient { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(246,207,125,.9); color: #43331a; margin-left: 8px; vertical-align: 2px; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; letter-spacing: 0; }
-  .resCard .rorient.rev { background: rgba(183,166,217,.85); color: #fff; }
-  .resCard .rkw { font-size: 12px; color: #ffeec4; margin-top: 4px; }
-  .resCard .rmean { font-size: 16px; line-height: 1.9; margin: 6px 0 0; }
+  .resCard .rorient { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255,215,106,.25); color: #ffe9a8; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; letter-spacing: 0; }
+  .resCard .rorient.rev { background: rgba(183,166,217,.35); color: #fff; }
+  .resCard .rkw { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 4px; }
+  .resCard .rmean { font-size: 16px; line-height: 1.9; margin: 8px 0 0; }
   .resCard .rsoon { font-size: 12px; color: #cfc4e8; margin-top: 6px; }
-  #resAgain { display: block; margin: 4px auto 0; }
+  /* Space: a round glass ↻ button closes the results view */
+  #resAgain { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 4px auto 0; border-radius: 50%; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.42); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 10px 24px rgba(15,8,35,.35); }
 
   /* card list overlay */
   #listPanel { position: fixed; inset: 0; z-index: 55; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
@@ -224,7 +231,7 @@
     .flipInner { transition: none; }
     .fanCard { transition: none; }
     .guide p { transition: none; }
-    .sway, .fanFade, #zoom.open .zoomCard, #results.open { animation: none; }
+    .sway, .fanFade, #zoom.open .zoomCard { animation: none; }
   }
 </style>
 </head>
@@ -278,11 +285,13 @@
 </section>
 
 <section id="results" aria-hidden="true" aria-label="占いの結果">
-  <div class="resScroll">
+  <div class="resHead">
     <p class="resCtx" id="resCtx" hidden></p>
     <div class="resStrip" id="resStrip"></div>
+  </div>
+  <div class="resScroll">
     <div id="resCards"></div>
-    <button class="chip" id="resAgain" type="button">もういちど占う</button>
+    <button id="resAgain" type="button" aria-label="もういちど占う">↻</button>
   </div>
 </section>
 
@@ -626,7 +635,7 @@
   function flipFan(fc) {
     var item = fc.item;
     if (!item) return;
-    if (item.flipped) { openZoom(item); return; }
+    if (item.flipped) return; // Space: a flipped stage card is inert — the close-up reopens from the results strip
     item.flipped = true;
     fc.el.classList.add("flipped");
     if (fc.flipInner) fc.flipInner.classList.add("flipped");
@@ -650,7 +659,9 @@
     document.getElementById("zPos").textContent = drawn.indexOf(item) >= 0 ? labelFor(item) : "";
     document.getElementById("zName").textContent = card.j;
     document.getElementById("zEn").textContent = card.e;
-    document.getElementById("zOrient").textContent = item.rev ? "逆位置" : "正位置";
+    var zo = document.getElementById("zOrient");
+    zo.textContent = item.rev ? "逆位置" : "正位置";
+    zo.classList.toggle("rev", !!item.rev);
     var ctx = document.getElementById("zContext");
     if (contextWords.length) {
       ctx.textContent = "あなたの言葉：" + contextWords.map(function (w) { return "「" + w + "」"; }).join(" ");
@@ -690,6 +701,7 @@
   }
   function showResults() {
     resultsShown = true;
+    document.body.classList.add("results-open");
     var ctx = document.getElementById("resCtx");
     if (contextWords.length) {
       ctx.textContent = "あなたの言葉：" + contextWords.map(function (w) { return "「" + w + "」"; }).join(" ");
@@ -713,8 +725,9 @@
       var art = document.createElement("article");
       art.className = "resCard";
       art.innerHTML =
-        "<span class=\"rpos\"></span>" +
-        "<h3><span class=\"rname\"></span><span class=\"ren\"></span><span class=\"rorient\"></span></h3>" +
+        "<div class=\"rhead\"><span class=\"rpos\"></span>" +
+        "<h3><span class=\"rname\"></span><span class=\"ren\"></span></h3>" +
+        "<span class=\"rorient\"></span></div>" +
         "<div class=\"rkw\"></div>" +
         "<p class=\"rmean\"></p>" +
         "<div class=\"rsoon\"></div>";
@@ -735,6 +748,7 @@
   }
   function hideResults() {
     resultsShown = false;
+    document.body.classList.remove("results-open");
     clearTimeout(resultsTimer);
     resultsEl.classList.remove("open");
     resultsEl.setAttribute("aria-hidden", "true");
