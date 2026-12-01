@@ -255,10 +255,36 @@
   #listPanel .head { display: flex; align-items: center; padding: 12px 16px 6px; }
   #listPanel .head h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 16px; letter-spacing: .12em; margin: 0; flex: 1; }
   #listPanel .head button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.14); color: #fff; font-size: 15px; cursor: pointer; }
-  #listGrid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; padding: 10px 14px 20px; }
+  #listScroll { flex: 1; overflow-y: auto; }
+  #listGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; padding: 10px 14px 6px; }
   #listGrid figure { margin: 0; cursor: pointer; }
   #listGrid img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; border: 1px solid rgba(233,201,132,.5); display: block; background: rgba(255,255,255,.08); }
   #listGrid figcaption { font-size: 10px; text-align: center; margin-top: 3px; color: #efe7ff; line-height: 1.35; }
+
+  /* reading history (device-local): sits under the card grid inside
+     the same panel, newest first; tap an entry to read it back */
+  #histSection { padding: 14px 14px 26px; }
+  .histHead { display: flex; align-items: center; gap: 10px; border-top: 1px solid rgba(255,255,255,.22); padding-top: 14px; }
+  .histHead h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 15px; letter-spacing: .12em; margin: 0; flex: 1; }
+  #histClearAll { min-height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.34); color: #fff; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  #histClearAll.armed { background: rgba(255,80,80,.45); border-color: rgba(255,120,120,.7); }
+  #histClearAll[hidden] { display: none; }
+  .histEmpty { margin: 12px 0 0; font-size: 13px; color: rgba(255,255,255,.75); }
+  .histEmpty[hidden] { display: none; }
+  .histItem { margin-top: 10px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.25); border-radius: 14px; overflow: hidden; }
+  .histTop { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; cursor: pointer; }
+  .histTopText { flex: 1; min-width: 0; }
+  .histDate { font-size: 11px; color: #ffe9a8; letter-spacing: .06em; }
+  .histNames { font-size: 13.5px; line-height: 1.5; margin-top: 2px; }
+  .histDel { flex: 0 0 auto; min-height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); color: #fff; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .histDel.armed { background: rgba(255,80,80,.45); border-color: rgba(255,120,120,.7); }
+  .histDetail { display: none; padding: 2px 12px 12px; border-top: 1px solid rgba(255,255,255,.16); }
+  .histItem.open .histDetail { display: block; }
+  .histDetail h4 { font-size: 12px; letter-spacing: .1em; color: #ffe9a8; margin: 12px 0 4px; }
+  .histDetail p { font-size: 13.5px; line-height: 1.8; margin: 4px 0; white-space: pre-wrap; }
+  .histDetail .hcard { font-size: 13.5px; line-height: 1.7; margin: 2px 0; }
+  .histDetail .hcard .hrev { color: #cdbcf5; }
+  .histDetail .htalk-me { color: rgba(255,255,255,.85); }
 
   /* OHANA logo bottom-left — same spec as the Space (OHANA海と共通の形):
      Mincho, line1/2 fixed 17.16px (the Space's measured size at 390px;
@@ -391,7 +417,14 @@
 
 <section id="listPanel">
   <div class="head"><h2>カード一覧</h2><button id="listClose" type="button" aria-label="閉じる">×</button></div>
-  <div id="listGrid"></div>
+  <div id="listScroll">
+    <div id="listGrid"></div>
+    <div id="histSection">
+      <div class="histHead"><h3>履歴</h3><button id="histClearAll" type="button">全部消す</button></div>
+      <p class="histEmpty" id="histEmpty">まだ履歴がありません</p>
+      <div id="histList"></div>
+    </div>
+  </div>
 </section>
 
 <a id="isleLogo" href="https://momowari.github.io/OHANA-share/" aria-label="OHANAシェア＊プロジェクトのサイトへ"><span class="l1">OHANAシェア<span class="star">＊</span></span><span class="l2">プロジェクト</span><span class="l3">OHANAビーチ</span></a>
@@ -836,6 +869,7 @@
       ctx.hidden = false;
     } else { ctx.hidden = true; ctx.textContent = ""; }
     renderResults();
+    histBegin();
     resultsEl.classList.add("open");
     resultsEl.setAttribute("aria-hidden", "false");
     resultsEl.querySelector(".resScroll").scrollTop = 0;
@@ -899,8 +933,8 @@
         sendBtn.textContent = sent ? "送信済み" : "送る";
         sendBtn.setAttribute("aria-label", sent ? "気づきを送信済み" : "気づきを送信する");
       }
-      ta.addEventListener("input", function () { item.insight = ta.value; syncSend(); });
-      sendBtn.addEventListener("click", function () { item.insightSent = item.insight || ""; syncSend(); momoNoteInsight(item); });
+      ta.addEventListener("input", function () { item.insight = ta.value; syncSend(); histSync(); });
+      sendBtn.addEventListener("click", function () { item.insightSent = item.insight || ""; syncSend(); momoNoteInsight(item); histSync(); });
       syncSend();
       wrap.appendChild(art);
     });
@@ -968,6 +1002,7 @@
     var s = supplementalItem();
     if (!s || s.flipped) return;
     s.flipped = true;
+    histSync();
     momo.pendingCtx = (momo.pendingCtx ? momo.pendingCtx + "\n" : "") + "補足のカードが出た：" + s.card.j + "（" + s.card.e + "） " + (s.rev ? "逆位置" : "正位置") + "／キーワード：" + s.card.k + "／意味：" + (s.rev ? s.card.r : s.card.u);
     var inner = suppFlipBtn.querySelector(".flipInner");
     if (inner && !suppFlip.hidden) {
@@ -1030,7 +1065,7 @@
   var momoRow = document.getElementById("momoInputRow");
   var momoInput = document.getElementById("momoInput");
   var momoSendBtn = document.getElementById("momoSend");
-  function freshMomo() { return { started: false, busy: false, exchanges: 0, history: [], pendingCtx: "", capped: false }; }
+  function freshMomo() { return { started: false, busy: false, exchanges: 0, history: [], pendingCtx: "", capped: false, readingText: "", talk: [] }; }
   var momo = freshMomo();
   function pacificDay() {
     try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
@@ -1111,7 +1146,9 @@
       if (res && res.ok && res.text) {
         momoSetStatus("");
         momo.history.push({ role: "user", text: msg }, { role: "model", text: res.text });
+        momo.readingText = res.text;
         momoAddMsg(res.text, "ai");
+        histSync();
         momoRow.hidden = false;
       } else if (res && res.error === "quota") {
         lsSet("tarotAiQuotaDay", pacificDay());
@@ -1143,8 +1180,10 @@
       if (res && res.ok && res.text) {
         momoSetStatus("");
         momo.history.push({ role: "user", text: sendText }, { role: "model", text: res.text });
+        momo.talk.push({ me: text, ai: res.text });
         momo.exchanges += 1;
         momoAddMsg(res.text, "ai");
+        histSync();
         if (momo.exchanges >= MOMO_CAP) showCapNote();
       } else if (res && res.error === "quota") {
         lsSet("tarotAiQuotaDay", pacificDay());
@@ -1165,6 +1204,7 @@
     momo.pendingCtx = momo.pendingCtx ? momo.pendingCtx + "\n" + t : t;
   }
   function resetMomo() {
+    currentHistId = null;
     momo = freshMomo();
     momoLog.innerHTML = "";
     momoNote.hidden = false;
@@ -1286,8 +1326,168 @@
     });
     listBuilt = true;
   }
-  document.getElementById("menuList").addEventListener("click", function () { closeMenu(); if (!listBuilt) buildList(); listPanel.classList.add("open"); });
+  document.getElementById("menuList").addEventListener("click", function () { closeMenu(); if (!listBuilt) buildList(); renderHistory(); listPanel.classList.add("open"); });
   document.getElementById("listClose").addEventListener("click", function () { listPanel.classList.remove("open"); });
+
+  // ── reading history (device-local): a reading is saved on this
+  //    device the moment its results page opens, then kept in step as
+  //    the AI reading arrives, 「気づくこと」 words are written and
+  //    the supplemental card lands. It is shown under the card list
+  //    in the same panel, newest first. Login-linked saving across
+  //    devices stays a later phase ──
+  var HIST_KEY = "tarotHistoryV1";
+  var HIST_MAX = 50;
+  var currentHistId = null;
+  function histLoad() {
+    try { var a = JSON.parse(lsGet(HIST_KEY) || "[]"); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function histSaveAll(arr) { lsSet(HIST_KEY, JSON.stringify(arr)); }
+  function histSnapshot() {
+    var cards = [], insights = [];
+    drawn.forEach(function (item) {
+      var t = (item.insight || "").trim();
+      if (t) insights.push({ label: labelFor(item), j: item.card.j, text: t });
+      if (!item.flipped) return;
+      cards.push({ j: item.card.j, e: item.card.e, label: labelFor(item), rev: !!item.rev, supp: !!item.supp });
+    });
+    return { cards: cards, insights: insights, reading: momo.readingText || "", talk: momo.talk || [] };
+  }
+  function histBegin() {
+    var arr = histLoad();
+    var entry = { id: "h" + Date.now().toString(36) + Math.floor(Math.random() * 1e5).toString(36), ts: Date.now(), cards: [], insights: [], reading: "", talk: [] };
+    arr.unshift(entry);
+    while (arr.length > HIST_MAX) arr.pop();
+    histSaveAll(arr);
+    currentHistId = entry.id;
+    histSync();
+  }
+  function histSync() {
+    if (!currentHistId) return;
+    var arr = histLoad();
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].id === currentHistId) {
+        var snap = histSnapshot();
+        arr[i].cards = snap.cards;
+        arr[i].insights = snap.insights;
+        arr[i].reading = snap.reading;
+        arr[i].talk = snap.talk;
+        histSaveAll(arr);
+        return;
+      }
+    }
+  }
+  function histDate(ts) {
+    var d = new Date(ts);
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return (d.getMonth() + 1) + "/" + d.getDate() + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
+  // two-tap delete guard (the island chat's arm pattern): first tap
+  // arms the button for 3 seconds, second tap carries it out
+  function histArm(btn, armedText, fn) {
+    if (btn.dataset.armed) {
+      delete btn.dataset.armed;
+      btn.classList.remove("armed");
+      btn.textContent = btn.dataset.label;
+      fn();
+      return;
+    }
+    btn.dataset.armed = "1";
+    btn.dataset.label = btn.textContent;
+    btn.textContent = armedText;
+    btn.classList.add("armed");
+    setTimeout(function () {
+      if (btn.dataset.armed) { delete btn.dataset.armed; btn.classList.remove("armed"); btn.textContent = btn.dataset.label; }
+    }, 3000);
+  }
+  function renderHistory() {
+    var arr = histLoad();
+    var list = document.getElementById("histList");
+    var empty = document.getElementById("histEmpty");
+    var clearBtn = document.getElementById("histClearAll");
+    list.innerHTML = "";
+    empty.hidden = arr.length > 0;
+    clearBtn.hidden = arr.length === 0;
+    arr.forEach(function (entry) { list.appendChild(histItemEl(entry)); });
+  }
+  function histItemEl(entry) {
+    var box = document.createElement("div");
+    box.className = "histItem";
+    var top = document.createElement("div");
+    top.className = "histTop";
+    var tt = document.createElement("div");
+    tt.className = "histTopText";
+    var dt = document.createElement("div");
+    dt.className = "histDate";
+    dt.textContent = histDate(entry.ts);
+    var nm = document.createElement("div");
+    nm.className = "histNames";
+    nm.textContent = entry.cards.length ? entry.cards.map(function (c) { return c.j; }).join("・") : "（カードなし）";
+    tt.appendChild(dt); tt.appendChild(nm);
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "histDel";
+    del.textContent = "消す";
+    del.setAttribute("aria-label", "この履歴を消す");
+    del.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      histArm(del, "本当に消す？", function () {
+        histSaveAll(histLoad().filter(function (e2) { return e2.id !== entry.id; }));
+        renderHistory();
+      });
+    });
+    top.appendChild(tt); top.appendChild(del);
+    var detail = document.createElement("div");
+    detail.className = "histDetail";
+    if (entry.cards.length) {
+      var h = document.createElement("h4"); h.textContent = "引いたカード"; detail.appendChild(h);
+      entry.cards.forEach(function (c) {
+        var p = document.createElement("p");
+        p.className = "hcard";
+        var main = document.createElement("span");
+        main.textContent = c.label + "：" + c.j + "（" + c.e + "）";
+        p.appendChild(main);
+        var o = document.createElement("span");
+        o.textContent = c.rev ? " 逆位置" : " 正位置";
+        if (c.rev) o.className = "hrev";
+        p.appendChild(o);
+        detail.appendChild(p);
+      });
+    }
+    if (entry.insights && entry.insights.length) {
+      var hi = document.createElement("h4"); hi.textContent = "気づくこと"; detail.appendChild(hi);
+      entry.insights.forEach(function (ins) {
+        var p = document.createElement("p");
+        p.textContent = ins.label + "（" + ins.j + "）：" + ins.text;
+        detail.appendChild(p);
+      });
+    }
+    if (entry.reading) {
+      var hr = document.createElement("h4"); hr.textContent = "MOMOwaRI AIの読み"; detail.appendChild(hr);
+      var rp = document.createElement("p");
+      rp.textContent = entry.reading;
+      detail.appendChild(rp);
+    }
+    if (entry.talk && entry.talk.length) {
+      var ht = document.createElement("h4"); ht.textContent = "深掘りの会話"; detail.appendChild(ht);
+      entry.talk.forEach(function (t) {
+        var mp = document.createElement("p");
+        mp.className = "htalk-me";
+        mp.textContent = "あなた：" + t.me;
+        detail.appendChild(mp);
+        var ap = document.createElement("p");
+        ap.textContent = "MOMOwaRI AI：" + t.ai;
+        detail.appendChild(ap);
+      });
+    }
+    top.addEventListener("click", function () { box.classList.toggle("open"); });
+    box.appendChild(top); box.appendChild(detail);
+    return box;
+  }
+  document.getElementById("histClearAll").addEventListener("click", function () {
+    var btn = this;
+    histArm(btn, "本当に全部消す？", function () { histSaveAll([]); renderHistory(); });
+  });
 
   /* ── OHANAの声 (island chat): the UI half, ported from OHANA海
      (kai.html). The live half — the Firebase module at the end of
