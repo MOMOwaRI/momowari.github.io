@@ -343,6 +343,30 @@
     .sway, .fanFade, #zoom.open .zoomCard, .suppSway { animation: none; }
     .fanCard .dropIn { animation: none; }
   }
+
+  /* ── text shadow, everywhere else (2026-12-02): the guide, pill,
+     menu, logo, results context and island chat already carried the
+     two-layer navy shadow; now every remaining piece of text does
+     too — card meanings, the MOMOwaRI reading and deep-dive chat,
+     the card list, the history, the close-up, the supplemental
+     card, headings and buttons — so light text stays readable on
+     the bright artwork. The few dark-text pieces on light pills
+     (the number badge, the login buttons) get the soft white
+     shadow instead, the same treatment as the burger and paw. ── */
+  .zoomCard, .resCard, .resStrip, .suppCard, .momoPanel, #listPanel, #voiceToast,
+  .zclose, #resAgain, .insight .isend, .momoRetry, .momoSend,
+  #histClearAll, .histDel, #listPanel .head button {
+    text-shadow: 0 1px 3px rgba(8,18,42,.65), 0 1px 9px rgba(8,18,42,.5);
+  }
+  .insight textarea, .momoInputRow textarea {
+    text-shadow: 0 1px 3px rgba(8,18,42,.65), 0 1px 9px rgba(8,18,42,.5);
+  }
+  .insight textarea::placeholder, .momoInputRow textarea::placeholder {
+    text-shadow: 0 1px 3px rgba(8,18,42,.65), 0 1px 9px rgba(8,18,42,.5);
+  }
+  .badge, .loginBtn, .logoutBtn {
+    text-shadow: 0 1px 2px rgba(255,255,255,.55);
+  }
 </style>
 </head>
 <body>
