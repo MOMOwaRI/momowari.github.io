@@ -397,11 +397,12 @@
      behind the results screen. See the #menu rule in the CSS. -->
 <nav id="menu" aria-label="メニュー">
   <button class="destItem" type="button" id="menuRestart">🔮 最初から占う</button>
-  <button class="destItem" type="button" id="menuList">🐾 カード一覧</button>
   <div class="destHead">行き先</div>
   <a class="destItem" href="../index.html">🏝 OHANA島</a>
   <a class="destItem" href="../kai.html">OHANA海🐠</a>
   <span class="destItem cur" aria-current="page">OHANAビーチ🏖</span>
+  <button class="destItem" type="button" id="menuList">🐾 カード一覧</button>
+  <button class="destItem" type="button" id="menuHistory">☆ 履歴</button>
 </nav>
 
 <section id="zoom" aria-hidden="true">
@@ -1363,7 +1364,8 @@
     });
     listBuilt = true;
   }
-  document.getElementById("menuList").addEventListener("click", function () { closeMenu(); if (!listBuilt) buildList(); renderHistory(); listPanel.classList.add("open"); });
+  document.getElementById("menuList").addEventListener("click", function () { closeMenu(); if (!listBuilt) buildList(); renderHistory(); listPanel.classList.add("open"); document.getElementById("listScroll").scrollTop = 0; });
+  document.getElementById("menuHistory").addEventListener("click", function () { closeMenu(); if (!listBuilt) buildList(); renderHistory(); listPanel.classList.add("open"); var sc = document.getElementById("listScroll"); var until = Date.now() + 1500; sc.addEventListener("pointerdown", function () { until = 0; }, { once: true }); (function alignHist() { var hs = document.getElementById("histSection"); if (!listPanel.classList.contains("open") || Date.now() > until) return; sc.scrollTop = Math.max(0, sc.scrollTop + hs.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8); setTimeout(function () { requestAnimationFrame(alignHist); }, 120); })(); });
   document.getElementById("listClose").addEventListener("click", function () { listPanel.classList.remove("open"); });
 
   // ── reading history (device-local): a reading is saved on this
