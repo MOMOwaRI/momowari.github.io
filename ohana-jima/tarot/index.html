@@ -39,24 +39,28 @@
   .paw { font-size: 15px; color: #d9a441; text-shadow: 0 1px 6px rgba(255,255,255,.5); }
   .topSpacer { flex: 1; }
   .loginBtn { flex: 0 0 auto; height: 28px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; color: #4a4038; background: rgba(255,252,245,.92); border: none; border-radius: 999px; padding: 0 12px; text-decoration: none; box-shadow: 0 3px 10px rgba(40,25,5,.25); white-space: nowrap; }
-  /* login state area: its contents follow the island login state —
+  /* login state areas: their contents follow the island login state —
      guest sees ログイン／無料会員登録, a member sees マイページ／
-     ログアウト (the OHANA海 arrangement, in this bar's pill style) */
-  #loginArea { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; }
+     ログアウト (the OHANA海 arrangement). The areas used to sit in
+     the top bar; since 2026-12-03 they live in the pulldown menu,
+     beside the history and inside the voice panel instead, and
+     updateLoginArea renders into every .loginArea at once. */
+  .loginArea { display: inline-flex; align-items: center; gap: 6px; }
+  #menuLoginArea { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+  #histLoginArea { display: flex; margin-top: 12px; }
+  #voiceLoginArea { display: flex; margin: 0 0 .55rem; }
   .logoutBtn { flex: 0 0 auto; height: 28px; display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; color: #4a4038; background: rgba(255,252,245,.55); border: none; border-radius: 999px; padding: 0 7px; text-decoration: none; box-shadow: 0 3px 10px rgba(40,25,5,.18); white-space: nowrap; }
 
   /* destination pill — the OHANA sea (.place-pin) way: small, translucent,
      quiet, floating at the top of the screen at the viewport's true centre,
      exactly like the sea (top edge 12.8px = safe-area + .8rem, height
      37.6px, font 12.48px at 390px wide, left 50% + translateX(-50%)).
-     One deviation, measured at 390px: the pill is 134.7px wide (the sea's
-     font/padding with the "OHANAビーチ" label), so a truly centred pill
-     ends at x=262.4 while the login button starts at x=224 — a 38.4px
-     overlap. On widths where that happens, the pill (and its panel)
-     shift left by exactly the shortfall plus an ~8px gap; at viewport
-     widths of 484px and up the shift is 0 and the pill sits at the
-     true centre. Size, height and top stay the sea's values everywhere. */
-  .pillBand { position: absolute; top: calc(env(safe-area-inset-top, 0px) + .8rem); left: calc(50% - max(0px, 242px - 50vw)); transform: translateX(-50%); z-index: 40; pointer-events: none; }
+     The pill used to shift left on narrow widths because a centred
+     pill would have run into the top bar's login button; that button
+     moved out of the bar (2026-12-03), so the pill now sits at the
+     true centre at every width. Size, height and top stay the sea's
+     values everywhere. */
+  .pillBand { position: absolute; top: calc(env(safe-area-inset-top, 0px) + .8rem); left: 50%; transform: translateX(-50%); z-index: 40; pointer-events: none; }
   #destPill { pointer-events: auto; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.35rem; padding: .38rem .8rem; font: inherit; font-size: .84rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.20); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); text-shadow: 0 1px 3px rgba(0,25,50,.65), 0 1px 9px rgba(0,25,50,.5); box-shadow: 0 4px 14px rgba(0,25,45,.14); white-space: nowrap; }
   #destPill .pin-caret { font-size: .68rem; transition: transform .25s ease; }
   #destPill[aria-expanded="true"] .pin-caret { transform: rotate(180deg); }
@@ -69,7 +73,7 @@
      behind the results screen (#results, z 60). At body level z 68
      keeps it above #results (60), #listPanel (55) and the voice panel
      (65), and below the zoom modal (#zoom, z 70) and toast (80). */
-  #menu { position: fixed; top: 57px; left: calc(50% - max(0px, 242px - 50vw)); transform: translateX(-50%); z-index: 68; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
+  #menu { position: fixed; top: 57px; left: 50%; transform: translateX(-50%); z-index: 68; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
   #menu.open { display: flex; }
   .destItem { font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.45); border-radius: 10px; padding: 9px 13px; cursor: pointer; color: #fff; text-shadow: 0 1px 3px rgba(0,25,50,.6), 0 1px 7px rgba(0,25,50,.4); text-decoration: none; display: block; width: 100%; }
   .destItem.cur { background: rgba(255,233,168,.22); border-color: rgba(255,217,106,.8); color: #ffe9a8; }
@@ -376,7 +380,6 @@
     <button class="burger" id="burger" type="button" aria-label="メニュー">☰</button>
     <span class="paw" aria-hidden="true"><svg width="17" height="16" viewBox="0 0 24 22" fill="#d9a441"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><ellipse cx="3.6" cy="9.5" rx="2.1" ry="2.7" transform="rotate(-18 3.6 9.5)"/><ellipse cx="8" cy="5.6" rx="2.2" ry="2.9" transform="rotate(-6 8 5.6)"/><ellipse cx="12.9" cy="4.6" rx="2.2" ry="2.9"/><ellipse cx="17.6" cy="6.4" rx="2.1" ry="2.8" transform="rotate(14 17.6 6.4)"/><ellipse cx="20.9" cy="10.6" rx="2" ry="2.6" transform="rotate(24 20.9 10.6)"/></svg></span>
     <div class="topSpacer"></div>
-    <span id="loginArea"><a class="loginBtn" href="https://momowari.github.io/OHANA-share/mypage.html">ログイン／無料会員登録</a></span>
   </header>
 
   <div class="pillBand">
@@ -403,6 +406,7 @@
   <span class="destItem cur" aria-current="page">OHANAビーチ🏖</span>
   <button class="destItem" type="button" id="menuList">🐾 カード一覧</button>
   <button class="destItem" type="button" id="menuHistory">☆ 履歴</button>
+  <span class="loginArea" id="menuLoginArea" data-kind="menu"><a class="destItem" href="https://momowari.github.io/OHANA-share/mypage.html" data-login="1">ログイン／無料会員登録</a></span>
 </nav>
 
 <section id="zoom" aria-hidden="true">
@@ -458,6 +462,7 @@
     <div id="listGrid"></div>
     <div id="histSection">
       <div class="histHead"><h3>履歴</h3><button id="histClearAll" type="button">全部消す</button></div>
+      <div class="loginArea" id="histLoginArea" data-kind="pill"><a class="loginBtn" href="https://momowari.github.io/OHANA-share/mypage.html" data-login="1">ログイン／無料会員登録</a></div>
       <p class="histEmpty" id="histEmpty">まだ履歴がありません</p>
       <div id="histList"></div>
     </div>
@@ -474,6 +479,7 @@
 
 <div class="voice-panel" id="voicePanel" hidden>
   <div class="voice-head"><span>OHANAの声</span><a class="voice-island" href="https://momowari.github.io/ohana-jima/" target="_blank" rel="noopener" aria-label="OHANA島へ"><span class="voice-wave" aria-hidden="true">🏝️</span><span>OHANA島</span></a><button class="voice-x" id="voiceClose" type="button" aria-label="閉じる">✕</button></div>
+  <div class="loginArea" id="voiceLoginArea" data-kind="pill"><a class="loginBtn" href="https://momowari.github.io/OHANA-share/mypage.html" data-login="1">ログイン／無料会員登録</a></div>
   <div id="seaCommentList"></div>
   <p class="empty-note" id="seaCommentEmpty">まだひとことはないよ。</p>
   <div class="comment-form">
@@ -1302,25 +1308,36 @@
   /* ---------------- login: shared with OHANA島・OHANA海 ----------------
      The login is the island's login (same Firebase, same origin), so a
      member who is logged in anywhere on the island is logged in here
-     too — and the top bar must SAY so. Mirroring kai.html: a guest
+     too — and the page must SAY so. Mirroring kai.html: a guest
      sees only the login entry, a logged-in member sees マイページ／
      ログアウト, and the wording always matches the real state. The
-     Firebase module at the end of this page feeds the state in
-     through __tarotSetUser; the actions themselves (__tarotSignIn /
-     __tarotSignOut / __tarotGoMypage) are kai's, unchanged. Guest is
-     the default until the module reports otherwise. */
+     entry points used to sit in the top bar; since 2026-12-03 they
+     live in the pulldown menu, beside the history and inside the
+     voice panel, and updateLoginArea renders the current state into
+     every .loginArea at once (menu areas as menu items, the others
+     as the bar's pill buttons). The Firebase module at the end of
+     this page feeds the state in through __tarotSetUser; the actions
+     themselves (__tarotSignIn / __tarotSignOut / __tarotGoMypage)
+     are kai's, unchanged. Guest is the default until the module
+     reports otherwise. */
   var MYPAGE_URL = "https://momowari.github.io/OHANA-share/mypage.html";
   var LOGIN_URL = "https://momowari.github.io/OHANA-share/login.html";
   var isLoggedIn = false;
-  function updateLoginArea() {
-    var box = document.getElementById("loginArea");
-    if (!box) return;
+  function loginHTML(kind) {
     if (!isLoggedIn) {
-      box.innerHTML = '<a class="loginBtn" href="' + MYPAGE_URL + '" data-login="1">ログイン／無料会員登録</a>';
-    } else {
-      box.innerHTML = '<a class="loginBtn" href="' + MYPAGE_URL + '" data-mypage="1">マイページ</a>'
-        + '<a class="logoutBtn" href="#" data-logout="1">ログアウト</a>';
+      return kind === "menu"
+        ? '<a class="destItem" href="' + MYPAGE_URL + '" data-login="1">ログイン／無料会員登録</a>'
+        : '<a class="loginBtn" href="' + MYPAGE_URL + '" data-login="1">ログイン／無料会員登録</a>';
     }
+    return kind === "menu"
+      ? '<a class="destItem" href="' + MYPAGE_URL + '" data-mypage="1">マイページ</a>'
+        + '<a class="destItem" href="#" data-logout="1">ログアウト</a>'
+      : '<a class="loginBtn" href="' + MYPAGE_URL + '" data-mypage="1">マイページ</a>'
+        + '<a class="logoutBtn" href="#" data-logout="1">ログアウト</a>';
+  }
+  function updateLoginArea() {
+    var boxes = document.querySelectorAll(".loginArea");
+    for (var i = 0; i < boxes.length; i++) boxes[i].innerHTML = loginHTML(boxes[i].getAttribute("data-kind"));
   }
   /* the port the Firebase module hands the login state through */
   window.__tarotSetUser = function (info) {
@@ -1331,13 +1348,15 @@
      マッチング側の入口 (login.html) を開く。マイページ = 海と
      同じ飛び先の決め方を __tarotGoMypage が担う */
   document.addEventListener("click", function (e) {
+    var inMenu = e.target.closest ? !!e.target.closest("#menu") : false;
     var li = e.target.closest ? e.target.closest("[data-login]") : null;
-    if (li) { e.preventDefault(); if (window.__tarotSignIn) window.__tarotSignIn(); else window.open(MYPAGE_URL, "_blank", "noopener"); return; }
+    if (li) { e.preventDefault(); if (inMenu) closeMenu(); if (window.__tarotSignIn) window.__tarotSignIn(); else window.open(MYPAGE_URL, "_blank", "noopener"); return; }
     var mp = e.target.closest ? e.target.closest("[data-mypage]") : null;
-    if (mp) { e.preventDefault(); if (window.__tarotGoMypage) window.__tarotGoMypage(); else window.open(MYPAGE_URL, "_blank", "noopener"); return; }
+    if (mp) { e.preventDefault(); if (inMenu) closeMenu(); if (window.__tarotGoMypage) window.__tarotGoMypage(); else window.open(MYPAGE_URL, "_blank", "noopener"); return; }
     var lo = e.target.closest ? e.target.closest("[data-logout]") : null;
     if (lo) {
       e.preventDefault();
+      if (inMenu) closeMenu();
       isLoggedIn = false;
       updateLoginArea();
       if (window.__tarotSignOut) { try { window.__tarotSignOut(); } catch (err) {} }
