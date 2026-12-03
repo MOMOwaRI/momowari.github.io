@@ -35,8 +35,11 @@
 
   /* top bar (38px, same as Space) */
   .topbar { height: 38px; flex: 0 0 38px; display: flex; align-items: center; gap: 8px; padding: 0 10px; z-index: 40; }
-  .burger { width: 32px; height: 32px; border: none; border-radius: 9px; background: transparent; color: #2e2440; font-size: 19px; cursor: pointer; line-height: 1; text-shadow: 0 1px 6px rgba(255,255,255,.55); }
-  .paw { font-size: 15px; color: #d9a441; text-shadow: 0 1px 6px rgba(255,255,255,.5); }
+  /* burger glyph is white with the standard dark shadow since
+     2026-12-03 — the old dark glyph vanished against the twilight
+     sky. The gold paw mark that sat beside it in the bar was
+     removed the same day (the menu's 🐾 item is untouched). */
+  .burger { width: 32px; height: 32px; border: none; border-radius: 9px; background: transparent; color: #fff; font-size: 19px; cursor: pointer; line-height: 1; text-shadow: 0 1px 3px rgba(0,25,50,.65), 0 1px 9px rgba(0,25,50,.5); }
   .topSpacer { flex: 1; }
   .loginBtn { flex: 0 0 auto; height: 28px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; color: #4a4038; background: rgba(255,252,245,.92); border: none; border-radius: 999px; padding: 0 12px; text-decoration: none; box-shadow: 0 3px 10px rgba(40,25,5,.25); white-space: nowrap; }
   /* login state areas: their contents follow the island login state —
@@ -378,7 +381,6 @@
 <div class="stage">
   <header class="topbar">
     <button class="burger" id="burger" type="button" aria-label="メニュー">☰</button>
-    <span class="paw" aria-hidden="true"><svg width="17" height="16" viewBox="0 0 24 22" fill="#d9a441"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><ellipse cx="3.6" cy="9.5" rx="2.1" ry="2.7" transform="rotate(-18 3.6 9.5)"/><ellipse cx="8" cy="5.6" rx="2.2" ry="2.9" transform="rotate(-6 8 5.6)"/><ellipse cx="12.9" cy="4.6" rx="2.2" ry="2.9"/><ellipse cx="17.6" cy="6.4" rx="2.1" ry="2.8" transform="rotate(14 17.6 6.4)"/><ellipse cx="20.9" cy="10.6" rx="2" ry="2.6" transform="rotate(24 20.9 10.6)"/></svg></span>
     <div class="topSpacer"></div>
   </header>
 
