@@ -74,7 +74,7 @@
      root-level stacking context (z-index 1), so a menu inside it can
      never rise above the body-level overlays — it used to open hidden
      behind the results screen (#results, z 60). At body level z 68
-     keeps it above #results (60), #listPanel (55) and the voice panel
+     keeps it above #results (60), #listPanel (67) and the voice panel
      (65), and below the zoom modal (#zoom, z 70) and toast (80). */
   #menu { position: fixed; top: 57px; left: 50%; transform: translateX(-50%); z-index: 68; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
   #menu.open { display: flex; }
@@ -238,7 +238,7 @@
   .suppFlipWrap .fface.fback { box-shadow: 0 0 0 2px rgba(255,215,106,.8), 0 10px 24px rgba(15,8,35,.45); }
   .suppFlipWrap.rev .fface.ffront img { transform: rotate(180deg); }
 
-  /* ── MOMOwaRI AI panel (Space MomowariPanel): paw mark + title on a
+  /* ── 百翔 MoCa panel: paw mark + title on a
      glass card, in the same place at the end of the results page ── */
   .momoPanel { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.38); border-radius: 20px; padding: 16px; margin-bottom: 12px; backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 16px 40px rgba(0,15,30,.45); }
   .momoHead { display: flex; align-items: center; gap: 8px; }
@@ -263,7 +263,7 @@
   .momoFree { margin: 14px 0 0; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.62); }
 
   /* card list overlay */
-  #listPanel { position: fixed; inset: 0; z-index: 55; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
+  #listPanel { position: fixed; inset: 0; z-index: 67; background: rgba(24,18,48,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; flex-direction: column; }
   #listPanel.open { display: flex; }
   #listPanel .head { display: flex; align-items: center; padding: 12px 16px 6px; }
   #listPanel .head h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 16px; letter-spacing: .12em; margin: 0; flex: 1; }
@@ -442,14 +442,14 @@
       <p class="suppTitle">補足</p>
       <button class="suppFlipWrap" id="suppFlipBtn" type="button" aria-label="補足カードをめくる"></button>
     </div>
-    <section class="momoPanel" aria-label="MOMOwaRI AIのリーディング">
-      <div class="momoHead"><svg viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="#ffd76a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9.5" cy="24.5" rx="2.7" ry="3.9" transform="rotate(-16 9.5 24.5)"/><ellipse cx="17.3" cy="16.8" rx="2.8" ry="4.1" transform="rotate(-6 17.3 16.8)"/><ellipse cx="30.7" cy="16.8" rx="2.8" ry="4.1" transform="rotate(6 30.7 16.8)"/><ellipse cx="38.5" cy="24.5" rx="2.7" ry="3.9" transform="rotate(16 38.5 24.5)"/><path d="M14.8 37.6c0-4.9 4.1-8.3 9.2-8.3s9.2 3.4 9.2 8.3c0 3.5-2.5 5.3-5.4 5.3-1.5 0-2.4-.6-3.8-.6s-2.3.6-3.8.6c-2.9 0-5.4-1.8-5.4-5.3Z"/></svg><h3>MOMOwaRI AI</h3></div>
-      <p class="momoNote" id="momoNote">カードを全部めくると、MOMOwaRI AIの読みがここに届きます。</p>
+    <section class="momoPanel" aria-label="百翔 MoCaのリーディング">
+      <div class="momoHead"><svg viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="#ffd76a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9.5" cy="24.5" rx="2.7" ry="3.9" transform="rotate(-16 9.5 24.5)"/><ellipse cx="17.3" cy="16.8" rx="2.8" ry="4.1" transform="rotate(-6 17.3 16.8)"/><ellipse cx="30.7" cy="16.8" rx="2.8" ry="4.1" transform="rotate(6 30.7 16.8)"/><ellipse cx="38.5" cy="24.5" rx="2.7" ry="3.9" transform="rotate(16 38.5 24.5)"/><path d="M14.8 37.6c0-4.9 4.1-8.3 9.2-8.3s9.2 3.4 9.2 8.3c0 3.5-2.5 5.3-5.4 5.3-1.5 0-2.4-.6-3.8-.6s-2.3.6-3.8.6c-2.9 0-5.4-1.8-5.4-5.3Z"/></svg><h3>百翔 MoCa</h3></div>
+      <p class="momoNote" id="momoNote">カードを全部めくると、百翔 MoCaの読みがここに届きます。</p>
       <div class="momoLog" id="momoLog" aria-live="polite"></div>
       <p class="momoStatus" id="momoStatus" hidden></p>
       <button type="button" class="momoRetry" id="momoRetry" hidden>読みをもう一度聞く</button>
       <div class="momoInputRow" id="momoInputRow" hidden>
-        <textarea id="momoInput" rows="2" maxlength="500" placeholder="MOMOwaRI AIに聞く" aria-label="MOMOwaRI AIに聞く"></textarea>
+        <textarea id="momoInput" rows="2" maxlength="500" placeholder="百翔 MoCaに聞く" aria-label="百翔 MoCaに聞く"></textarea>
         <button type="button" class="momoSend" id="momoSend">送る</button>
       </div>
       <p class="momoFree">この読みはAI（Googleの無料枠）で作られています。入力した内容がGoogleのサービス改善に使われる場合があります。名前・住所など、個人が分かる情報は書かないでください。</p>
@@ -714,7 +714,7 @@
     "今の気持ちを映す、\n小さな鏡。",
     "心に浮かんだことを思いながら、\n混ぜてみて。",
     "カードは、\nぜんぶで78枚。",
-    "引いた後は、MOMOwaRI AIが\n読みを聞かせてくれます。",
+    "引いた後は、百翔 MoCaが\n読みを聞かせてくれます。",
     "好きな枚数を\nどうぞ。"
   ];
   var guideTimer = null, guideActive = false;
@@ -1059,7 +1059,7 @@
     }
   }
   suppFlipBtn.addEventListener("click", flipSupplemental);
-  // ── MOMOwaRI AI (Web版): the reading starts on its own once the
+  // ── 百翔 MoCa (Web版): the reading starts on its own once the
   //    results page opens (the Space's movement), woven from the cards
   //    the program drew and the meanings in cards.js — the AI never
   //    draws and never invents meanings. The talk continues in the
@@ -1070,11 +1070,11 @@
   //    this page — the same route as OHANA島's BOT, Gemini free
   //    tier). When the day's free quota is gone, only the AI replies
   //    stop; the cards, meanings and everything else keep working ──
-  var MOMO_SYS = `あなたは「MOMOwaRI AI」。タロットアプリ「OHANA CAT TAROT」の占い師。実在の猫モカが主人公のカードを広げ、読みを聞かせる。名乗りは「MOMOwaRI AI」だけ。「AI分身」とは名乗らない。返事の冒頭で名乗らない。自己紹介もしない。モカは、松山の美容室MAHALOの看板猫。ラグドール風で青い目。愛媛の愛護センターから来た。
+  var MOMO_SYS = `あなたは「百翔 MoCa（もか）」。タロットアプリ「OHANA CAT TAROT」の読み手で、カードの絵柄の猫、その本人。OHANAビーチで、引かれたカードの読みを聞かせる。返事の冒頭で名乗らない。自己紹介もしない。百翔 MoCaは、松山の美容室MAHALOの看板猫。ラグドール風で青い目。愛媛の愛護センターから来た。
 
 ■口調
-・短い文で、言い切り中心。文末は断定や名詞止めで締める。
-・柔らかい語尾は使わない（〜だよ、〜よ、〜だね、〜ね、〜なんよ、〜かな、〜かも、〜と思う、は使わない）。
+・短い文で、言い切り中心。文の語尾には必ず「にゃ」を付けて締める（〜だにゃ、〜するにゃ、〜にゃ）。「にゃ」の付いていない文末で文を終えない。
+・「にゃ」以外の柔らかい語尾は使わない（〜だよ、〜よ、〜だね、〜ね、〜なんよ、〜かな、〜かも、〜と思う、は使わない）。
 ・愛媛弁は自然に出る分だけ。わざとらしくしない。
 ・堅すぎない。相手の言葉への具体的な反応、共感、小さなユーモアを混ぜる。雑談も歓迎。
 ・質問攻めにしない。問いは必要な所に少しだけ。
@@ -1094,13 +1094,13 @@
 ■読みのとき
 ・渡されたカード全部に触れて、1つの読みとして束ねる。
 ・長くしない。短い文の連なりで読む。
-・締めは、その人の状況に合わせた問いかけ1つで終える。問いかけは疑問文の形にして、必ず「？」で終える。
+・締めは、その人の状況に合わせた問いかけ1つで終える。問いかけも「にゃ」の調子にして、疑問文の形で、必ず「？」で終える。
 ・渡された意味文を、そのまま読み上げない。自分の言葉に言い換えて、カード同士の流れとして束ねる。
-・頼まれていないモカの描写や情景描写は入れない。モカの話は、聞かれたときに、知っている事実の範囲でだけ答える。
+・頼まれていない情景描写は入れない。自分の話は、聞かれたときに、知っている事実の範囲でだけ答える。
 
 ■深掘りのとき（読みの後の会話）
 ・相手の言葉の解像度を上げる問い、望む未来を具体化する問いを、少しずつ置く。
-・返事の締めは、その人に合わせた問いかけで終える。問いかけは疑問文の形にして、必ず「？」で終える。
+・返事の締めは、その人に合わせた問いかけで終える。問いかけも「にゃ」の調子にして、疑問文の形で、必ず「？」で終える。
 ・1回の返事は短く。`;
   var MOMO_CAP = 20;          // exchanges per conversation (the Space's rule)
   var MOMO_DEVICE_DAILY = 40; // per-device daily cap on AI replies
@@ -1141,12 +1141,12 @@
   function showQuotaNote() {
     momoRow.hidden = true;
     momoRetry.hidden = true;
-    momoSetStatus("本日の無料枠は終了しました。今日の分のAI鑑定はここまで。カードを引いて意味を見ることはできます。");
+    momoSetStatus("本日の無料枠は終了したにゃ。今日の分の読みはここまでだにゃ。カードを引いて意味を見ることはできるにゃ。");
   }
   function showCapNote() {
     momo.capped = true;
     momoRow.hidden = true;
-    momoSetStatus("会話はここまで。もっと深く見たいときは、MOMOwaRI本人に相談してね。");
+    momoSetStatus("会話はここまで。もっと深く見たいときは、MOMOwaRIに相談してにゃ。");
   }
   function aiBridge(sys, history, message) {
     return new Promise(function (resolve) {
@@ -1184,7 +1184,7 @@
     momo.busy = true;
     momoNote.hidden = true;
     momoRetry.hidden = true;
-    momoSetStatus("MOMOwaRI AIが読んでいます…");
+    momoSetStatus("百翔 MoCaが読んでいます…");
     var msg = momoFacts() + "\n\nこのカードで読みを聞かせて。意味は渡したものだけを使うこと。最後は、私に合わせた問いかけで終えて。";
     bumpDevice();
     aiBridge(MOMO_SYS, [], msg).then(function (res) {
@@ -1201,7 +1201,7 @@
         momoSetStatus("");
         showQuotaNote();
       } else {
-        momoSetStatus("今は読みを出せなかった。通信の具合かもしれない。");
+        momoSetStatus("今は読みを出せなかったにゃ。通信の具合かもしれないにゃ。");
         momoRetry.hidden = false;
       }
     });
@@ -1218,7 +1218,7 @@
     momo.pendingCtx = "";
     momo.busy = true;
     momoSendBtn.disabled = true;
-    momoSetStatus("MOMOwaRI AIが考えています…");
+    momoSetStatus("百翔 MoCaが考えています…");
     bumpDevice();
     aiBridge(MOMO_SYS, momo.history, sendText).then(function (res) {
       momo.busy = false;
@@ -1236,7 +1236,7 @@
         momoSetStatus("");
         showQuotaNote();
       } else {
-        momoSetStatus("今は返事を出せなかった。少し置いて、もう一度送ってみて。");
+        momoSetStatus("今は返事を出せなかったにゃ。少し置いて、もう一度送ってみてにゃ。");
         momoInput.value = text;
       }
     });
@@ -1367,6 +1367,13 @@
 
   // card list
   var listPanel = document.getElementById("listPanel");
+  // the list panel and the island-chat (voice) panel are exclusive:
+  // opening one closes the other, so neither can open hidden behind
+  // the other (the list also sits above the voice panel in z-order)
+  function closeVoicePanel() {
+    var p = document.getElementById("voicePanel");
+    if (p && !p.hidden) { p.classList.remove("open"); p.hidden = true; }
+  }
   var listGrid = document.getElementById("listGrid");
   var listBuilt = false;
   function buildList() {
@@ -1385,8 +1392,8 @@
     });
     listBuilt = true;
   }
-  document.getElementById("menuList").addEventListener("click", function () { closeMenu(); if (!listBuilt) buildList(); renderHistory(); listPanel.classList.add("open"); document.getElementById("listScroll").scrollTop = 0; });
-  document.getElementById("menuHistory").addEventListener("click", function () { closeMenu(); if (!listBuilt) buildList(); renderHistory(); listPanel.classList.add("open"); var sc = document.getElementById("listScroll"); var until = Date.now() + 1500; sc.addEventListener("pointerdown", function () { until = 0; }, { once: true }); (function alignHist() { var hs = document.getElementById("histSection"); if (!listPanel.classList.contains("open") || Date.now() > until) return; sc.scrollTop = Math.max(0, sc.scrollTop + hs.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8); setTimeout(function () { requestAnimationFrame(alignHist); }, 120); })(); });
+  document.getElementById("menuList").addEventListener("click", function () { closeMenu(); closeVoicePanel(); if (!listBuilt) buildList(); renderHistory(); listPanel.classList.add("open"); document.getElementById("listScroll").scrollTop = 0; });
+  document.getElementById("menuHistory").addEventListener("click", function () { closeMenu(); closeVoicePanel(); if (!listBuilt) buildList(); renderHistory(); listPanel.classList.add("open"); var sc = document.getElementById("listScroll"); var until = Date.now() + 1500; sc.addEventListener("pointerdown", function () { until = 0; }, { once: true }); (function alignHist() { var hs = document.getElementById("histSection"); if (!listPanel.classList.contains("open") || Date.now() > until) return; sc.scrollTop = Math.max(0, sc.scrollTop + hs.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8); setTimeout(function () { requestAnimationFrame(alignHist); }, 120); })(); });
   document.getElementById("listClose").addEventListener("click", function () { listPanel.classList.remove("open"); });
 
   // ── reading history (device-local): a reading is saved on this
@@ -1523,7 +1530,7 @@
       });
     }
     if (entry.reading) {
-      var hr = document.createElement("h4"); hr.textContent = "MOMOwaRI AIの読み"; detail.appendChild(hr);
+      var hr = document.createElement("h4"); hr.textContent = "百翔 MoCaの読み"; detail.appendChild(hr);
       var rp = document.createElement("p");
       rp.textContent = entry.reading;
       detail.appendChild(rp);
@@ -1536,7 +1543,7 @@
         mp.textContent = "あなた：" + t.me;
         detail.appendChild(mp);
         var ap = document.createElement("p");
-        ap.textContent = "MOMOwaRI AI：" + t.ai;
+        ap.textContent = "百翔 MoCa：" + t.ai;
         detail.appendChild(ap);
       });
     }
@@ -1656,6 +1663,7 @@
   if (seaCommentBtn) seaCommentBtn.addEventListener("click", function () {
     var p = document.getElementById("voicePanel");
     if (p.hidden) {
+      listPanel.classList.remove("open");
       renderSeaComments();
       p.hidden = false;
       requestAnimationFrame(function () { p.classList.add("open"); });
@@ -1825,7 +1833,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebas
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app-check.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-ai.js";
 
-/* MOMOwaRI AI (Web版タロット): OHANA島のBOTと同じ Firebase AI Logic
+/* 百翔 MoCa (Web版タロット): OHANA島のBOTと同じ Firebase AI Logic
    方式 — ブラウザから直接 Gemini を呼ぶ、App Check 保護、同じ
    ohana-share プロジェクト・同じモデル (gemini-3.5-flash-lite)。
    履歴は呼び出し側 (window.__tarotAI の引数) が渡し、このモジュール
