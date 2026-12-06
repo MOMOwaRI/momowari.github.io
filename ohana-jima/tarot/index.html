@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://momowari.github.io/ohana-jima/og-image.jpg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9LN1077YBZ"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-9LN1077YBZ');</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OHANA CAT TAROT", "url": "https://momowari.github.io/ohana-jima/tarot/", "inLanguage": "ja", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any", "description": "実在の猫モカが全78枚の主人公をつとめる、水彩と鉛筆画の絵本風の猫タロット。指でなでてシャッフルし、好きな枚数を引いてタップでめくる、無料のWebタロット占いです。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "author": {"@type": "Organization", "name": "MOMOwaRI"}, "isPartOf": {"@type": "WebSite", "name": "OHANA島", "url": "https://momowari.github.io/ohana-jima/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OHANA CAT TAROT", "url": "https://momowari.github.io/ohana-jima/tarot/", "inLanguage": "ja", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any", "description": "実在の猫モカが全78枚の主人公をつとめる、水彩と鉛筆画の絵本風の猫タロット。指でなでてシャッフルし、好きな枚数を引いてタップでめくる、無料のWebタロット占いです。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "author": {"@type": "Organization", "name": "百翔 MoCa"}, "isPartOf": {"@type": "WebSite", "name": "OHANA島", "url": "https://momowari.github.io/ohana-jima/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "OHANA CAT TAROTとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "実在の猫モカが、タロット全78枚の主人公をつとめる猫タロットです。絵は水彩と鉛筆画の絵本風で、細いアンティークゴールドの額縁で統一されています。OHANAシェア＊プロジェクトのOHANA島にあるOHANAビーチから開く、Webで遊べるタロット占いです。"}}, {"@type": "Question", "name": "どうやって占いますか？", "acceptedAnswer": {"@type": "Answer", "text": "カードを指やマウスでなでてシャッフルし、好きな枚数（最大10枚）を選んで引きます。引いたカードをタップするとめくれて、正位置・逆位置とそのカードの意味が表示されます。カード一覧から、全78枚の意味を読むこともできます。"}}, {"@type": "Question", "name": "料金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料です。登録しなくても、そのまま占えます。"}}, {"@type": "Question", "name": "カードの絵は全部そろっていますか？", "acceptedAnswer": {"@type": "Answer", "text": "意味も絵も全78枚そろっています。すべてのカードに、モカの絵が入っています。"}}]}</script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -354,7 +354,7 @@
   /* ── text shadow, everywhere else (2026-12-02): the guide, pill,
      menu, logo, results context and island chat already carried the
      two-layer navy shadow; now every remaining piece of text does
-     too — card meanings, the MOMOwaRI reading and deep-dive chat,
+     too — card meanings, the 百翔 MoCa reading and deep-dive chat,
      the card list, the history, the close-up, the supplemental
      card, headings and buttons — so light text stays readable on
      the bright artwork. The few dark-text pieces on light pills
@@ -709,7 +709,7 @@
   //    (last line 4600ms), 900ms gap, 5000ms pause before looping) ──
   var GUIDE_LINES = [
     "ここは、\n月明かりの浜辺。",
-    "MOMOwaRIが78枚のカードを\n広げる場所。",
+    "百翔 MoCaが78枚のカードを\n広げる場所。",
     "タロットは、\n未来を当てるものじゃない。",
     "今の気持ちを映す、\n小さな鏡。",
     "心に浮かんだことを思いながら、\n混ぜてみて。",
@@ -1146,7 +1146,7 @@
   function showCapNote() {
     momo.capped = true;
     momoRow.hidden = true;
-    momoSetStatus("会話はここまで。もっと深く見たいときは、MOMOwaRIに相談してにゃ。");
+    momoSetStatus("会話はここまで。もっと深く見たいときは、またゆっくり聞いてにゃ。");
   }
   function aiBridge(sys, history, message) {
     return new Promise(function (resolve) {
