@@ -1478,8 +1478,8 @@
      押すと、ここへ飛ぶ（ログインとマイページは並べない） */
   var MYPAGE_URL = "https://momowari.github.io/OHANA-share/mypage.html";
   /* メンバー登録（無料）の行き先はマッチング側の入口 (login.html):
-     新規の人はここで登録する。既存メンバーの「ログイン」は海の中で
-     Googleログインする (data-login) ほうで、行き先も動きも別にする */
+     新規の人はここで登録する。「ログイン」(data-login) も同じログインページへ
+     飛ばす（即Googleログインは求めない・全サイト共通の約束） */
   var REGISTER_URL = "https://momowari.github.io/OHANA-share/login.html";
   /* each person's own page: tapping a person's name flies here */
   var MEMBER_PAGES = {
@@ -2401,7 +2401,7 @@
     if (selectedItem) updateLikeBtn(selectedItem.data);
     renderLikes();
   };
-  /* ログイン = その場でGoogleログイン（既存メンバー用）。
+  /* ログイン = OHANAのログインページへ飛ばす（即Googleログインは求めない・全サイト共通の約束）。
      メンバー登録（無料）= マッチング側の入口へ（新規用）。
      マイページ = 島と同じ飛び先に揃える */
   document.addEventListener("click", function(e){
@@ -3672,9 +3672,10 @@ if (auth && db) {
       if (window.__kaiSetCargo) window.__kaiSetCargo(mapped);
     } catch (e) {}
   }
-  window.__kaiSignIn = async function () {
-    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-    catch (e) { window.open(MYPAGE_BASE + "login.html", "_blank", "noopener"); }
+  /* ログインは即Googleログインを求めず、OHANAのログインページへ飛ばす
+     （全サイト共通の約束・2026-12-09本人指示） */
+  window.__kaiSignIn = function () {
+    window.open(MYPAGE_BASE + "login.html", "_blank", "noopener");
   };
   window.__kaiSignOut = async function () {
     try { if (meUser && hasIslandDoc) await setDoc(doc(db, "islandUsers", meUser.uid), { at: null, atTs: null }, { merge: true }); } catch (e) {}
