@@ -451,7 +451,7 @@
       <p class="momoStatus" id="momoStatus" hidden></p>
       <button type="button" class="momoRetry" id="momoRetry" hidden>読みをもう一度聞く</button>
       <div class="momoInputRow" id="momoInputRow" hidden>
-        <textarea id="momoInput" rows="2" maxlength="500" placeholder="百翔 MoCaに聞く" aria-label="百翔 MoCaに聞く"></textarea>
+        <textarea id="momoInput" rows="2" maxlength="500" autocomplete="off" placeholder="百翔 MoCaに聞く" aria-label="百翔 MoCaに聞く"></textarea>
         <button type="button" class="momoSend" id="momoSend">送る</button>
       </div>
       <p class="momoFree">この読みはAI（Googleの無料枠）で作られています。入力した内容がGoogleのサービス改善に使われる場合があります。名前・住所など、個人が分かる情報は書かないでください。</p>
@@ -487,7 +487,7 @@
   <div id="seaCommentList"></div>
   <p class="empty-note" id="seaCommentEmpty">まだひとことはないよ。</p>
   <div class="comment-form">
-    <input type="text" id="seaCommentInput" maxlength="80" placeholder="ひとこと残す" aria-label="OHANAの声にひとこと書く" />
+    <input type="text" id="seaCommentInput" maxlength="80" autocomplete="off" placeholder="ひとこと残す" aria-label="OHANAの声にひとこと書く" />
     <button class="comment-send" id="seaCommentSend" type="button" aria-label="残す"><svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 L11 13"/><path d="M21.5 2.5 L14.8 21.5 L11 13 L2.5 9.2 Z"/></svg></button>
   </div>
 </div>
@@ -1113,6 +1113,11 @@
   var momoRow = document.getElementById("momoInputRow");
   var momoInput = document.getElementById("momoInput");
   var momoSendBtn = document.getElementById("momoSend");
+  /* the chat fields always start empty: the app never pre-fills
+     them, so any value already sitting here at load is a stale
+     text the browser refilled (tab / session restore can bring
+     back even an already-sent message) — wipe it */
+  momoInput.value = "";
   function freshMomo() { return { started: false, busy: false, exchanges: 0, history: [], pendingCtx: "", capped: false, readingText: "", talk: [] }; }
   var momo = freshMomo();
   function pacificDay() {
@@ -1238,8 +1243,10 @@
         momoSetStatus("");
         showQuotaNote();
       } else {
+        /* the sent words stay in the log only: putting them back
+           into the field made a sent message look unsent, so the
+           field is never refilled after a send attempt */
         momoSetStatus("今は返事を出せなかったにゃ。少し置いて、もう一度送ってみてにゃ。");
-        momoInput.value = text;
       }
     });
   }
@@ -1696,6 +1703,9 @@
   var seaCommentSend = document.getElementById("seaCommentSend");
   if (seaCommentSend) seaCommentSend.addEventListener("click", sendSeaComment);
   var seaCommentInput = document.getElementById("seaCommentInput");
+  /* same as the MoCa field: always start empty, so a browser-
+     restored stale text never greets the visitor as unsent */
+  if (seaCommentInput) seaCommentInput.value = "";
   if (seaCommentInput) seaCommentInput.addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); sendSeaComment(); }
   });
