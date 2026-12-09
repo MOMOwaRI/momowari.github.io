@@ -1250,7 +1250,9 @@
     });
   }
   momoSendBtn.addEventListener("click", sendMomo);
-  momoInput.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMomo(); } });
+  /* an Enter that only confirms an IME composition must not send:
+     while composing (isComposing / keyCode 229) the key is not a send */
+  momoInput.addEventListener("keydown", function (e) { if (e.isComposing || e.keyCode === 229) return; if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMomo(); } });
   // words from a 「気づくこと」 field join the reading's context
   function momoNoteInsight(item) {
     if (!item.insightSent) return;
@@ -1706,6 +1708,7 @@
      restored stale text never greets the visitor as unsent */
   if (seaCommentInput) seaCommentInput.value = "";
   if (seaCommentInput) seaCommentInput.addEventListener("keydown", function (e) {
+    if (e.isComposing || e.keyCode === 229) return; // IME composition Enter is not a send
     if (e.key === "Enter") { e.preventDefault(); sendSeaComment(); }
   });
 
