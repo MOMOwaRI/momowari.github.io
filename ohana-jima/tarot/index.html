@@ -69,15 +69,18 @@
   #destPill[aria-expanded="true"] .pin-caret { transform: rotate(180deg); }
   @media (max-width: 560px) { #destPill { font-size: .78rem; padding: .34rem .62rem; } }
 
-  /* destination / menu panel (OHANA sea .place-pulldown glass).
+  /* menu / destination panels (OHANA sea .place-pulldown glass).
      The <nav> itself lives at body level, NOT inside .stage: .stage is a
      root-level stacking context (z-index 1), so a menu inside it can
      never rise above the body-level overlays — it used to open hidden
      behind the results screen (#results, z 60). At body level z 68
      keeps it above #results (60), #listPanel (67) and the voice panel
-     (65), and below the zoom modal (#zoom, z 70) and toast (80). */
-  #menu { position: fixed; top: 57px; left: 50%; transform: translateX(-50%); z-index: 68; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
-  #menu.open { display: flex; }
+     (65), and below the zoom modal (#zoom, z 70) and toast (80).
+     Since 2026-12-09 the destinations live in their own #destPanel,
+     opened by the pill only; #menu is the burger's panel. Both share
+     the style below. */
+  #menu, #destPanel { position: fixed; top: 57px; left: 50%; transform: translateX(-50%); z-index: 68; background: rgba(255,255,255,.20); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255,255,255,.38); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,25,45,.16); padding: .75rem .85rem .8rem; width: min(280px, 82vw); max-height: 62dvh; overflow-y: auto; display: none; flex-direction: column; gap: 6px; color: #fff; }
+  #menu.open, #destPanel.open { display: flex; }
   .destItem { font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.45); border-radius: 10px; padding: 9px 13px; cursor: pointer; color: #fff; text-shadow: 0 1px 3px rgba(0,25,50,.6), 0 1px 7px rgba(0,25,50,.4); text-decoration: none; display: block; width: 100%; }
   .destItem.cur { background: rgba(255,233,168,.22); border-color: rgba(255,217,106,.8); color: #ffe9a8; }
   .destHead { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,25,50,.65), 0 1px 8px rgba(0,25,50,.45); margin: 2px 0; }
@@ -382,7 +385,7 @@
   <header class="topbar" style="height:auto;flex:0 0 auto;padding-top:5px;padding-bottom:5px;">
     <button class="burger" id="burger" type="button" aria-label="メニュー">☰</button>
     <div class="topSpacer"></div>
-    <div style="display:flex;flex-direction:column;gap:3px;"><a href="https://www.instagram.com/ohana.moca/" target="_blank" rel="noopener" aria-label="モカのInstagram @ohana.moca を開く" style="display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff;padding:1px 2px;text-shadow:0 1px 3px rgba(0,25,50,.65),0 1px 9px rgba(0,25,50,.5);"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="#ffffff" stroke="none"/></svg><span style="font-size:11px;letter-spacing:.03em;white-space:nowrap;">Instagram @ohana.moca</span></a><a href="https://line.me/R/ti/p/%40920qxejk" target="_blank" rel="noopener" aria-label="公式LINE OHANA＊相談（セルフケア）を開く" style="display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff;padding:1px 2px;text-shadow:0 1px 3px rgba(0,25,50,.65),0 1px 9px rgba(0,25,50,.5);"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><text x="12" y="15" text-anchor="middle" font-size="6.2" font-weight="700" fill="#ffffff" stroke="none" font-family="Arial, sans-serif">LINE</text></svg><span style="font-size:11px;letter-spacing:.03em;white-space:nowrap;">LINE @920qxejk</span></a></div>
+    <div style="position:relative;width:44px;height:45px;flex:0 0 auto;"><div style="position:absolute;top:0;right:0;display:flex;flex-direction:column;gap:2px;"><a href="https://www.instagram.com/ohana.moca/" target="_blank" rel="noopener" aria-label="モカのInstagram @ohana.moca を開く" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;text-decoration:none;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,25,50,.65)) drop-shadow(0 1px 9px rgba(0,25,50,.5));"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="#ffffff" stroke="none"/></svg></a><a href="https://line.me/R/ti/p/%40920qxejk" target="_blank" rel="noopener" aria-label="公式LINE OHANA＊相談（セルフケア）を開く" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;text-decoration:none;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,25,50,.65)) drop-shadow(0 1px 9px rgba(0,25,50,.5));"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><text x="12" y="15" text-anchor="middle" font-size="6.2" font-weight="700" fill="#ffffff" stroke="none" font-family="Arial, sans-serif">LINE</text></svg></a><a href="https://camp-fire.jp/projects/1001859/view" target="_blank" rel="noopener" aria-label="CAMPFIREのプロジェクトページを開く" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;text-decoration:none;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,25,50,.65)) drop-shadow(0 1px 9px rgba(0,25,50,.5));"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M12 7.2c1.6 2.3 2.9 4.1 2.9 6.3a2.9 2.9 0 1 1-5.8 0c0-2.2 1.3-4 2.9-6.3z"/><path d="M12 11.4c.85 1.05 1.35 1.85 1.35 2.75a1.35 1.35 0 1 1-2.7 0c0-.9.5-1.7 1.35-2.75z"/></svg></a></div></div>
   </header>
 
   <div class="pillBand">
@@ -398,18 +401,25 @@
   </section>
 </div>
 
-<!-- destination / menu panel: body level on purpose — inside .stage it
-     is trapped in the stage's stacking context (root z 1) and opens
-     behind the results screen. See the #menu rule in the CSS. -->
+<!-- menu / destination panels: body level on purpose — inside .stage
+     they are trapped in the stage's stacking context (root z 1) and
+     open behind the results screen. See the #menu rule in the CSS.
+     Since 2026-12-09 the two are separate panels, like the island
+     and the sea: the burger opens #menu (restart / card list /
+     history / login), the destination pill opens #destPanel (the
+     three destinations only) — the destinations no longer live
+     inside the burger menu. -->
 <nav id="menu" aria-label="メニュー">
   <button class="destItem" type="button" id="menuRestart">🔮 最初から占う</button>
-  <div class="destHead">行き先</div>
-  <a class="destItem" href="../index.html">🏝 OHANA島</a>
-  <a class="destItem" href="../kai.html">OHANA海🐠</a>
-  <span class="destItem cur" aria-current="page">OHANAビーチ🏖</span>
   <button class="destItem" type="button" id="menuList">🐾 カード一覧</button>
   <button class="destItem" type="button" id="menuHistory">☆ 履歴</button>
   <span class="loginArea" id="menuLoginArea" data-kind="menu"><a class="destItem" href="https://momowari.github.io/OHANA-share/mypage.html" data-login="1">ログイン／無料会員登録</a></span>
+</nav>
+
+<nav id="destPanel" aria-label="行き先">
+  <a class="destItem" href="../index.html">🏝 OHANA島</a>
+  <a class="destItem" href="../kai.html">OHANA海🐠</a>
+  <span class="destItem cur" aria-current="page">OHANAビーチ🏖</span>
 </nav>
 
 <section id="zoom" aria-hidden="true">
@@ -1306,15 +1316,20 @@
   // stays as the reading-context holder the close-up and the results
   // read, and simply remains empty without that field)
 
-  // menu
+  // menu (burger) and destination panel (pill): separate panels
+  // since 2026-12-09 — the pill's pulldown carries the destinations
+  // only, the burger menu carries everything else. Opening one
+  // closes the other, and closeMenu() shuts both.
   var menu = document.getElementById("menu");
+  var destPanel = document.getElementById("destPanel");
   var destPill = document.getElementById("destPill");
-  function syncPillCaret() { destPill.setAttribute("aria-expanded", menu.classList.contains("open") ? "true" : "false"); }
-  function closeMenu() { menu.classList.remove("open"); syncPillCaret(); }
-  function toggleMenu(e) { if (e) e.stopPropagation(); menu.classList.toggle("open"); syncPillCaret(); }
+  function syncPillCaret() { destPill.setAttribute("aria-expanded", destPanel.classList.contains("open") ? "true" : "false"); }
+  function closeMenu() { menu.classList.remove("open"); destPanel.classList.remove("open"); syncPillCaret(); }
+  function toggleMenu(e) { if (e) e.stopPropagation(); var was = menu.classList.contains("open"); closeMenu(); if (!was) menu.classList.add("open"); }
+  function toggleDestPanel(e) { if (e) e.stopPropagation(); var was = destPanel.classList.contains("open"); closeMenu(); if (!was) destPanel.classList.add("open"); syncPillCaret(); }
   document.getElementById("burger").addEventListener("click", toggleMenu);
-  destPill.addEventListener("click", toggleMenu);
-  document.addEventListener("click", function (e) { if (!e.target.closest("#menu") && !e.target.closest("#burger") && !e.target.closest("#destPill")) closeMenu(); });
+  destPill.addEventListener("click", toggleDestPanel);
+  document.addEventListener("click", function (e) { if (!e.target.closest("#menu") && !e.target.closest("#destPanel") && !e.target.closest("#burger") && !e.target.closest("#destPill")) closeMenu(); });
   document.getElementById("menuRestart").addEventListener("click", function () { closeMenu(); startShuffle(); });
 
   /* ---------------- login: shared with OHANA島・OHANA海 ----------------
@@ -1356,13 +1371,14 @@
     isLoggedIn = !!info;
     updateLoginArea();
   };
-  /* ログイン = その場でGoogleログイン（海と同じ）。失敗したら
-     マッチング側の入口 (login.html) を開く。マイページ = 海と
-     同じ飛び先の決め方を __tarotGoMypage が担う */
+  /* ログイン = OHANAのログインページへ遷移する（全サイト共通の
+     約束：その場でGoogleログインは求めない。2026-12-09に
+     ポップアップ式から変更）。マイページ = 海と同じ飛び先の
+     決め方を __tarotGoMypage が担う */
   document.addEventListener("click", function (e) {
     var inMenu = e.target.closest ? !!e.target.closest("#menu") : false;
     var li = e.target.closest ? e.target.closest("[data-login]") : null;
-    if (li) { e.preventDefault(); if (inMenu) closeMenu(); if (window.__tarotSignIn) window.__tarotSignIn(); else window.open(MYPAGE_URL, "_blank", "noopener"); return; }
+    if (li) { e.preventDefault(); if (inMenu) closeMenu(); if (window.__tarotSignIn) window.__tarotSignIn(); else location.href = LOGIN_URL; return; }
     var mp = e.target.closest ? e.target.closest("[data-mypage]") : null;
     if (mp) { e.preventDefault(); if (inMenu) closeMenu(); if (window.__tarotGoMypage) window.__tarotGoMypage(); else window.open(MYPAGE_URL, "_blank", "noopener"); return; }
     var lo = e.target.closest ? e.target.closest("[data-logout]") : null;
@@ -1718,7 +1734,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, query, orderBy, limit, onSnapshot, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 
 /* OHANAの声 本番接続: OHANA島・OHANA海と同じ Firebase (ohana-share)・
@@ -1769,12 +1785,13 @@ if (auth && db) {
     renderChat();
   });
 
-  /* ログインまわりの実体は海 (kai.html) と同一: その場でGoogle
-     ログイン、ログアウトは島の在席を消してから signOut、
-     マイページは本人のページへ (無ければ登録の入口へ) */
-  window.__tarotSignIn = async function () {
-    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-    catch (e) { window.open(MYPAGE_BASE + "login.html", "_blank", "noopener"); }
+  /* ログインはOHANAのログインページへ遷移する（全サイト共通の
+     約束：その場でGoogleログインは求めない。2026-12-09に
+     ポップアップ式から変更）。ログアウトは島の在席を消してから
+     signOut、マイページは本人のページへ（無ければ登録の入口へ）
+     — その2つは海 (kai.html) と同一 */
+  window.__tarotSignIn = function () {
+    location.href = MYPAGE_BASE + "login.html";
   };
   window.__tarotSignOut = async function () {
     try { if (meUser && hasIslandDoc) await setDoc(doc(db, "islandUsers", meUser.uid), { at: null, atTs: null }, { merge: true }); } catch (e) {}
