@@ -11,6 +11,7 @@
 - [LP（このページ）](https://momowari.github.io/OHANA/): 大枠、100円券の流れ、開催の考え方。
 - [お店の紹介ページを無料で作ります](https://momowari.github.io/OHANA/shop-page.html): お店・事業者向けの案内。紹介ページの無料作成、掲載の流れと条件。
 - [なぜ、やっているのか。](https://momowari.github.io/OHANA/kangaekata.html): プロジェクトの目的・目標・手段と、考えの記録（note記事3本）への案内。
+- [なぜ物々交換？なぜ供給スタート？](https://momowari.github.io/OHANA/shijo.html): リユース市場・シェアリングエコノミーの数字と出典から見る、OHANAの位置づけの市場調査ページ。
 - [総合HP](https://momowari.github.io/OHANA-share/): 全体像・理念・FAQ・あゆみ。
 - [OHANA次世代共創プロジェクト](https://momowari.github.io/OHANA-share/jisedai.html): 学校の外で、子どもが「やってみたい」に挑戦できる場所をつくる、次世代共創プロジェクトの案内ページ。
 - [ヒトの一覧](https://momowari.github.io/OHANA-share/hito.html) / [モノの一覧](https://momowari.github.io/OHANA-share/mono.html) / [コトの一覧](https://momowari.github.io/OHANA-share/koto.html)
